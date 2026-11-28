@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\QrCode;
+use App\Models\Scan;
+use Illuminate\Http\Request;
+
+class RedirectController extends Controller
+{
+    public function __invoke(Request $request, string $code)
+    {
+        $qr = QrCode::where('short_code', $code)->firstOrFail();
+
+        if (! $qr->is_active) {
+            return $this->unavailable('Ce QR code est désactivé.');
+        }
+
+        // Pour l'instant on ne redirige que vers des adresses web
+        abort_unless(preg_match('#^https?://#i', $qr->content), 404);
+
+        // +1 seulement si la limite n'est pas atteinte : une seule requête SQL,
+        // donc deux scans simultanés ne peuvent pas dépasser la limite
+        $counted = QrCode::whereKey($qr->id)
+            ->where(fn ($q) => $q->whereNull('max_scans')->orWhereColumn('scan_count', '<', 'max_scans'))
+            ->increment('scan_count');
+
+        if (! $counted) {
+            return $this->unavailable('La limite de scans de ce QR code est atteinte.');
+        }
+
+        Scan::create([
+            'qr_code_id' => $qr->id,
+            'ip_address' => $request->ip(),
+            'device' => preg_match('/Mobile|Android|iPhone/i', (string) $request->userAgent()) ? 'mobile' : 'desktop',
+            'user_agent' => $request->userAgent(),
+            'scanned_at' => now(),
+        ]);
+
+        return redirect()->away($qr->content);
+    }
+
+    private function unavailable(string $message)
+    {
+        return response()->view('qr.unavailable', ['message' => $message], 410);
+    }
+}
