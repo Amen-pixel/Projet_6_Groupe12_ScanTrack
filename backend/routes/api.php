@@ -23,6 +23,6 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     // Mise à jour du profil (jalon du 5 déc)
-    //Route::put('/profile', [ProfileController::class, 'update']);
-    //Route::patch('/profile', [ProfileController::class, 'update']);
+    Route::put('/profile', [ProfileController::class, 'update']);
+    Route::patch('/profile', [ProfileController::class, 'update']);
 });
