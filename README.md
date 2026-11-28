@@ -1,8 +1,12 @@
 <div align="center">
 
-# ScanTrack
-
-**Générez. Partagez. Suivez chaque scan.**
+<p align="center">
+  <img
+    src="https://capsule-render.vercel.app/api?type=waving&height=280&color=0:0F172A,50:2563EB,100:06B6D4&text=ScanTrack&fontSize=55&fontColor=FFFFFF&animation=fadeIn&desc=G%C3%A9n%C3%A9rez%20%E2%80%A2%20Partagez%20%E2%80%A2%20Suivez%20chaque%20scan&descAlignY=65"
+    alt="ScanTrack Banner"
+    width="100%"
+  />
+</p>
 
 Plateforme web de génération et de gestion de codes QR dynamiques,
 avec limite de scans et historique détaillé.
