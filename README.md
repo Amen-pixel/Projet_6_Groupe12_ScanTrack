@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1220,100:a3e635&height=240&section=header&text=ScanTrack&fontSize=70&fontColor=ffffff&animation=fadeIn&desc=G%C3%A9n%C3%A9rez.%20Partagez.%20Suivez%20chaque%20scan.&descSize=22&descAlignY=65" alt="ScanTrack" width="100%">
-
-# ScanTrack
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff0080,20:ff8c00,40:ffe600,60:00e676,80:00b0ff,100:b620e0&height=260&section=header&text=ScanTrack&fontSize=80&fontColor=ffffff&animation=twinkling&desc=G%C3%A9n%C3%A9rez.%20Partagez.%20Suivez%20chaque%20scan.&descSize=24&descAlignY=68" alt="ScanTrack" width="100%">
 
 **Générez. Partagez. Suivez chaque scan.**
 
 Plateforme web de génération et de gestion de codes QR dynamiques,
 avec limite de scans et historique détaillé.
 
-![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
-![React](https://img.shields.io/badge/React-Vite-149ECA?logo=react&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-8.4+-777BB4?logo=php&logoColor=white)
-![Statut](https://img.shields.io/badge/statut-en%20développement-orange)
-
 <br>
+
+<img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" height="45" alt="Laravel 13">
+<img src="https://img.shields.io/badge/React-Vite-149ECA?style=for-the-badge&logo=react&logoColor=white" height="45" alt="React Vite">
+<img src="https://img.shields.io/badge/PHP-8.4+-777BB4?style=for-the-badge&logo=php&logoColor=white" height="45" alt="PHP 8.4+">
+<img src="https://img.shields.io/badge/statut-en%20d%C3%A9veloppement-orange?style=for-the-badge" height="45" alt="Statut en développement">
+
+<br><br>
 
 <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://github.com/Amen-pixel/Projet_6_Groupe12_ScanTrack&color=0b1220&bgcolor=ffffff&margin=10" alt="QR code vers le dépôt ScanTrack" width="220">
 
