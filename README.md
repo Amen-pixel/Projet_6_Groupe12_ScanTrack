@@ -1,12 +1,10 @@
 <div align="center">
 
-<p align="center">
-  <img
-    src="https://capsule-render.vercel.app/api?type=waving&height=280&color=0:0F172A,50:2563EB,100:06B6D4&text=ScanTrack&fontSize=55&fontColor=FFFFFF&animation=fadeIn&desc=G%C3%A9n%C3%A9rez%20%E2%80%A2%20Partagez%20%E2%80%A2%20Suivez%20chaque%20scan&descAlignY=65"
-    alt="ScanTrack Banner"
-    width="100%"
-  />
-</p>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1220,100:a3e635&height=240&section=header&text=ScanTrack&fontSize=70&fontColor=ffffff&animation=fadeIn&desc=G%C3%A9n%C3%A9rez.%20Partagez.%20Suivez%20chaque%20scan.&descSize=22&descAlignY=65" alt="ScanTrack" width="100%">
+
+# ScanTrack
+
+**Générez. Partagez. Suivez chaque scan.**
 
 Plateforme web de génération et de gestion de codes QR dynamiques,
 avec limite de scans et historique détaillé.
@@ -16,9 +14,13 @@ avec limite de scans et historique détaillé.
 ![PHP](https://img.shields.io/badge/PHP-8.4+-777BB4?logo=php&logoColor=white)
 ![Statut](https://img.shields.io/badge/statut-en%20développement-orange)
 
-</div>
+<br>
 
-<!-- Ajouter ici une capture d'écran du tableau de bord : ![Tableau de bord](docs/dashboard.png) -->
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://github.com/Amen-pixel/Projet_6_Groupe12_ScanTrack&color=0b1220&bgcolor=ffffff&margin=10" alt="QR code vers le dépôt ScanTrack" width="220">
+
+<sub>👆 Scannez-moi pour ouvrir le dépôt</sub>
+
+</div>
 
 ## Présentation
 
