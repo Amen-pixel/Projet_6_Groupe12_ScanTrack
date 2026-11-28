@@ -9,7 +9,7 @@ avec limite de scans et historique détaillé.
 
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
 ![React](https://img.shields.io/badge/React-Vite-149ECA?logo=react&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?logo=php&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.4+-777BB4?logo=php&logoColor=white)
 ![Statut](https://img.shields.io/badge/statut-en%20développement-orange)
 
 </div>
@@ -55,7 +55,7 @@ L'incrément du compteur est conditionnel (`scan_count < max_scans`) pour que de
 
 | Couche | Technologies |
 |---|---|
-| Backend (API) | PHP 8.3+, Laravel 13, Laravel Sanctum |
+| Backend (API) | PHP 8.4+, Laravel 13, Laravel Sanctum |
 | Frontend | React (Vite), React Router, Axios, JavaScript |
 | Base de données | SQLite en développement |
 | Graphiques et carte | Recharts, Leaflet, OpenStreetMap |
@@ -88,10 +88,10 @@ ScanTrack/
 
 **Prérequis :**
 - Git
-- **PHP 8.3 ou plus récent** (vérifier avec `php -v`) et Composer
+- **PHP 8.4.1 ou plus récent** (vérifier avec `php -v`) et Composer. Les dépendances Symfony 8 du projet exigent PHP 8.4.1 au minimum.
 - **Node.js 22 ou plus récent** (vérifier avec `node -v`)
 
-Sous Windows, [Laragon](https://laragon.org) installe PHP et Composer en une fois : choisir PHP 8.3 ou 8.4. Un GitHub Codespace fonctionne aussi sans rien installer.
+Sous Windows, [Laragon](https://laragon.org) installe PHP et Composer en une fois : vérifier que la version de PHP est 8.4 ou plus récente. Un GitHub Codespace fonctionne aussi sans rien installer.
 
 ```bash
 git clone https://github.com/Amen-pixel/Projet_6_Groupe12_ScanTrack.git
