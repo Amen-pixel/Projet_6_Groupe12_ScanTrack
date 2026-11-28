@@ -28,9 +28,9 @@ class AuthController extends Controller
         ]);
 
         $token = $user->createToken('auth-token')->plainTextToken;
-        
+
         return response()->json([
-            'message' => 'Inscription réusiie.',
+            'message' => 'Inscription réussie.',
             'user' => $user,
             'token' => $token,
             'token_type' => 'Bearer',
@@ -49,7 +49,7 @@ class AuthController extends Controller
         if (!$user || ! Hash::check($validated['password'], $user->password)) {
             return response()->json([
                 'message' => 'Identifiants incorrect',
-            'errors' => ['email' => ['Les identifiants fournis sont incorrects.'],],
+                'errors' => ['email' => ['Les identifiants fournis sont incorrects.'],],
             ], 401);
         }
 
@@ -75,6 +75,7 @@ class AuthController extends Controller
     public function me(Request $request): JsonResponse
     {
         return response()->json([
+            'authenticated' => true,
             'user' => $request->user(),
         ], 200);
     }
