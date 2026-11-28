@@ -9,10 +9,10 @@ avec limite de scans et historique détaillé.
 
 <br>
 
-<img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" height="45" alt="Laravel 13">
-<img src="https://img.shields.io/badge/React-Vite-149ECA?style=for-the-badge&logo=react&logoColor=white" height="45" alt="React Vite">
-<img src="https://img.shields.io/badge/PHP-8.4+-777BB4?style=for-the-badge&logo=php&logoColor=white" height="45" alt="PHP 8.4+">
-<img src="https://img.shields.io/badge/statut-en%20d%C3%A9veloppement-orange?style=for-the-badge" height="45" alt="Statut en développement">
+<img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" height="100" alt="Laravel 13">
+<img src="https://img.shields.io/badge/React-Vite-149ECA?style=for-the-badge&logo=react&logoColor=white" height="100" alt="React Vite">
+<img src="https://img.shields.io/badge/PHP-8.4+-777BB4?style=for-the-badge&logo=php&logoColor=white" height="100" alt="PHP 8.4+">
+<img src="https://img.shields.io/badge/statut-en%20d%C3%A9veloppement-orange?style=for-the-badge" height="100" alt="Statut en développement">
 
 <br><br>
 
