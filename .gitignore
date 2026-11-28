@@ -1,0 +1,20 @@
+# Environnement et secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Bases de données locales
+*.sqlite
+*.sqlite-journal
+backend/database/database.sqlite
+backend/database/database.sqlite-journal
+
+# Dépendances et artefacts de build
+backend/vendor/
+backend/bootstrap/cache/*.php
+!backend/bootstrap/cache/.gitignore
+frontend/node_modules/
+frontend/dist/
