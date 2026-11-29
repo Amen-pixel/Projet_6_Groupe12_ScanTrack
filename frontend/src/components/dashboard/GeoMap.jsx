@@ -19,6 +19,7 @@ export default function GeoMap({ countries }) {
             <TileLayer
               attribution="&copy; OpenStreetMap"
               url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+              referrerPolicy="strict-origin-when-cross-origin"
             />
             {countries
               .filter((c) => c.position)
