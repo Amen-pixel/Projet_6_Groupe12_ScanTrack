@@ -21,8 +21,8 @@ export default function ScansChart({ byDay, byZone }) {
           <ResponsiveContainer width="100%" height={260}>
             <LineChart data={byDay}>
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="date" tickFormatter={(d) => d.slice(5)} />
-              <YAxis allowDecimals={false} />
+              <XAxis dataKey="date" tickFormatter={(d) => d.slice(5)} interval="preserveStartEnd" minTickGap={24} />
+              <YAxis allowDecimals={false} domain={[0, 'dataMax + 1']} />
               <Tooltip labelFormatter={(d) => `Le ${d}`} formatter={(v) => [v, "Scans"]} />
               <Line type="monotone" dataKey="count" stroke="#2563eb" strokeWidth={2} dot={false} />
             </LineChart>
