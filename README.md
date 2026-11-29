@@ -6,6 +6,7 @@
 
 Plateforme web de génération et de gestion de codes QR dynamiques,
 avec limite de scans et historique détaillé.
+<!-- Présence front : feature/qr-creation-front -->
 
 <br>
 
