@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\QrCodeController;
 use App\Http\Controllers\Api\QrManageController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +28,9 @@ Route::middleware('auth:sanctum')->group(function () {
     // Profil
     Route::put('/profile', [ProfileController::class, 'update']);
     Route::patch('/profile', [ProfileController::class, 'update']);
+
+    // Tableau de bord
+    Route::get('/dashboard/stats', [DashboardController::class, 'getStats']);
 
     // QR codes
     Route::get('/qr', [QrManageController::class, 'index']);
