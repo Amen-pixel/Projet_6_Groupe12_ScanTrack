@@ -2,33 +2,33 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\QrCode;
 use App\Models\Scan;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    public function getStats()
+    public function getStats(Request $request)
     {
-        // 1. Total de QR codes
-        $totalQr = QrCode::count();
+        $user = $request->user();
 
-        // 2. Total de scans
-        $totalScans = Scan::count();
+        // Uniquement les scans des QR de l'utilisateur connecté
+        $scans = Scan::whereIn('qr_code_id', $user->qrCodes()->select('id'));
 
-        // 3. QR les plus scannés
-        $topQrCodes = Scan::select('qr_code_id')
-            ->selectRaw('count(*) as scans_count')
-            ->groupBy('qr_code_id')
-            ->orderByDesc('scans_count')
-            ->take(5)
-            ->get();
-
-        // On renvoie tout ça en format JSON pour React (Godo)
         return response()->json([
-            'total_qr' => $totalQr,
-            'total_scans' => $totalScans,
-            'top_qr_codes' => $topQrCodes
+            'total_qr' => $user->qrCodes()->count(),
+            'active_qr' => $user->qrCodes()->where('is_active', true)->count(),
+            'total_scans' => (clone $scans)->count(),
+            'scans_this_month' => (clone $scans)->where('scanned_at', '>=', now()->startOfMonth())->count(),
+            'scans_by_day' => (clone $scans)
+                ->where('scanned_at', '>=', now()->subDays(30))
+                ->selectRaw('date(scanned_at) as day, count(*) as scans')
+                ->groupBy('day')
+                ->orderBy('day')
+                ->get(),
+            'top_qr_codes' => $user->qrCodes()
+                ->orderByDesc('scan_count')
+                ->take(5)
+                ->get(['id', 'name', 'scan_count']),
         ]);
     }
 }
