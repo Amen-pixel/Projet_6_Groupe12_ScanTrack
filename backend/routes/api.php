@@ -31,6 +31,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Tableau de bord
     Route::get('/dashboard/stats', [DashboardController::class, 'getStats']);
+    Route::get('/dashboard/export-csv', [DashboardController::class, 'exportCsv']);
 
     // QR codes
     Route::get('/qr', [QrManageController::class, 'index']);
@@ -38,3 +39,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/qr/{id}', [QrManageController::class, 'show']);
     Route::patch('/qr/{id}', [QrManageController::class, 'update']);
 });
+
+    
