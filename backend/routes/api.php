@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\QrCodeController;
+use App\Http\Controllers\Api\QrManageController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -22,25 +24,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
     });
 
-    // Mise à jour du profil (jalon du 5 déc)
+    // Profil
     Route::put('/profile', [ProfileController::class, 'update']);
     Route::patch('/profile', [ProfileController::class, 'update']);
+
+    // QR codes
+    Route::get('/qr', [QrManageController::class, 'index']);
+    Route::post('/qr', [QrCodeController::class, 'store']);
+    Route::get('/qr/{id}', [QrManageController::class, 'show']);
+    Route::patch('/qr/{id}', [QrManageController::class, 'update']);
 });
-
-use App\Http\Controllers\Api\QrCodeController;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
-
-Route::post('/qr', [QrCodeController::class, 'store'])->middleware('auth:sanctum');
-
-// Gestion des QR : liste, détail, modification (binôme 3)
-Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/qr', [\App\Http\Controllers\Api\QrManageController::class, 'index']);
-    Route::get('/qr/{id}', [\App\Http\Controllers\Api\QrManageController::class, 'show']);
-    Route::patch('/qr/{id}', [\App\Http\Controllers\Api\QrManageController::class, 'update']);
-});
-
