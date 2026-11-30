@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import AppLayout from './layouts/AppLayout'
+import RequireAuth from './components/auth/RequireAuth'
 import Dashboard from './pages/Dashboard'
 import MyQr from './pages/MyQr'
 import CreateQr from './pages/CreateQr'
@@ -14,7 +15,7 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route element={<AppLayout />}>
+      <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/qr" element={<MyQr />} />
         <Route path="/qr/nouveau" element={<CreateQr />} />
