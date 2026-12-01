@@ -28,10 +28,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/profile', [ProfileController::class, 'update']);
     Route::patch('/profile', [ProfileController::class, 'update']);
 
-    // Création de QR code lié à l'utilisateur connecté
+    // Création et gestion des QR codes de l'utilisateur connecté
     Route::post('/qr', [QrCodeController::class, 'store']);
-
-    // Gestion / consultation des QR codes de l'utilisateur connecté
     Route::get('/qr', [QrManageController::class, 'index']);
     Route::get('/qr/{id}', [QrManageController::class, 'show']);
     Route::patch('/qr/{id}', [QrManageController::class, 'update']);
