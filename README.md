@@ -33,16 +33,20 @@ Contrairement à un générateur de QR classique, ScanTrack produit des codes **
 | Fonctionnalité | Statut |
 |---|---|
 | Squelettes Laravel et React, modèle de données (utilisateurs, QR codes, scans) | Fait |
-| Authentification : inscription, connexion, déconnexion, profil | Back fait, front en cours |
-| Création de QR codes : URL et texte | API faite, formulaire à faire |
+| Authentification : inscription, connexion, déconnexion | Fait |
+| Profil : affichage, nom dans le menu | Fait |
+| Profil : formulaire de modification (nom, e-mail, mot de passe) | API faite, formulaire à faire |
+| Création de QR codes de type URL et texte (formulaire, aperçu, téléchargement PNG) | Fait |
 | Création de QR codes : e-mail, SMS, WiFi, vCard | À faire |
-| Personnalisation : couleurs, logo, téléchargement PNG et SVG | À faire |
+| Personnalisation : couleurs, logo | À faire |
 | Redirection `/r/{code}` avec limite de scans (modifiable, ou illimitée) | Fait |
-| Gestion des QR : liste, détail, modification de la limite, activation et désactivation | API faite, page à faire |
+| Scan d'un QR de type texte (affichage du texte) | En cours |
+| Mes QR codes : liste, modification de la limite, activation et désactivation | Fait |
+| Page de détail d'un QR code | À faire |
 | Historique des scans : date, adresse IP, pays, ville | Interface faite (données factices), API à faire |
 | Filtres par période et par zone géographique | Interface faite (données factices), API à faire |
 | Géolocalisation des scans (pays, ville) | À faire |
-| Tableau de bord : statistiques, courbe d'évolution, carte des scans | Interface faite (données d'exemple), données à brancher |
+| Tableau de bord : statistiques, courbe d'évolution, carte des scans | Interface faite (données d'exemple), API en cours |
 | Exports CSV et PDF | À faire |
 
 ## Comment fonctionne un scan
@@ -60,7 +64,7 @@ flowchart LR
 
 L'incrément du compteur est conditionnel (`scan_count < max_scans`) pour que deux scans simultanés ne dépassent jamais la limite.
 
-Pour l'instant, seuls les QR de type URL redirigent. Les autres types (texte, e-mail, SMS, WiFi, vCard) seront gérés plus tard.
+Les QR de type URL redirigent vers leur adresse. L'affichage des QR de type texte est en cours de fusion, et les autres types (e-mail, SMS, WiFi, vCard) seront gérés plus tard.
 
 ## API
 
@@ -79,6 +83,8 @@ Toutes les routes sont préfixées par `/api`, sauf la redirection. Les routes p
 | PATCH | `/api/qr/{id}` | Modifier la limite (`max_scans`, vide = illimité) ou l'état (`is_active`) | Oui |
 | GET | `/r/{code}` | Scan : compte, enregistre et redirige | Non |
 
+À venir : les statistiques du tableau de bord (`/api/dashboard/stats`) et l'historique des scans (`/api/scans`, `/api/scans/stats`, `/api/scans/zones`).
+
 ## Stack technique
 
 | Couche | Technologies |
@@ -87,7 +93,7 @@ Toutes les routes sont préfixées par `/api`, sauf la redirection. Les routes p
 | Frontend | React (Vite), React Router, Axios, JavaScript |
 | Base de données | SQLite en développement |
 | Graphiques et carte | Recharts, Leaflet, OpenStreetMap |
-| QR codes personnalisés (prévu) | qr-code-styling |
+| QR codes | qr-code-styling |
 | Géolocalisation par IP (prévu) | GeoLite2 |
 
 ## Structure du dépôt
@@ -101,8 +107,8 @@ ScanTrack/
 │   └── routes/          api.php (API), web.php (redirection /r/{code})
 └── frontend/            Interface React (Vite)
     └── src/
-        ├── api/         client Axios (jeton d'authentification inclus)
-        ├── components/  composants réutilisables (dashboard, history)
+        ├── api/         client Axios (jeton d'authentification inclus), session
+        ├── components/  composants par écran (auth, create, dashboard, history, myqr)
         ├── layouts/     mise en page (menu latéral)
         └── pages/       une page par écran
 ```
@@ -151,7 +157,9 @@ npm run dev
 
 L'interface est disponible sur `http://localhost:5173`. Les appels vers `/api` sont redirigés automatiquement vers l'API sur le port 8000 (voir `vite.config.js`), donc le backend doit tourner en même temps.
 
-Le fichier `.env` du frontend active les données factices des pages Historique et Statistiques, tant que l'API des scans n'existe pas. Il n'est jamais versionné.
+Le fichier `.env` du frontend n'est jamais versionné. Il contient :
+- `VITE_USE_MOCK=true` : données factices des pages Historique et Statistiques, tant que l'API des scans n'existe pas ;
+- `VITE_SCAN_BASE_URL` (facultatif) : adresse publique du serveur, utilisée dans les liens des QR codes. Pour scanner un QR avec un téléphone, le serveur doit être joignable depuis Internet (par exemple avec un port public dans un Codespace).
 
 ## Organisation de l'équipe
 
@@ -181,8 +189,8 @@ La liste des contributeurs est visible dans l'onglet **Insights → Contributors
 | Date | Objectif | État |
 |---|---|---|
 | 25 nov. | Squelette backend et frontend sur `main` | Fait |
-| 29 nov. | Connexion, layout et création de QR (URL, texte) | Partiel : connexion (back), layout et création (API) faits |
-| 1 déc. | Premier scan réel enregistré | Route fonctionnelle et testée |
+| 29 nov. | Connexion, layout et création de QR (URL, texte) | Fait |
+| 1 déc. | Moteur de scan, gestion des QR (liste, limite, activation) | Fait |
 | 6 déc. | Fin des fonctionnalités | À venir |
 | 9 déc. | Intégration terminée, corrections uniquement | À venir |
 | 11 déc. | Remise du projet | À venir |
