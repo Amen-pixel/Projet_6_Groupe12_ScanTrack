@@ -11,6 +11,9 @@ const links = [
 ]
 
 export default function AppLayout() {
+  const user = JSON.parse(localStorage.getItem('user') || 'null')
+  const name = user?.name || 'Utilisateur'
+  const initials = name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()
   return (
     <div className="layout">
       <aside className="sidebar">
@@ -38,8 +41,8 @@ export default function AppLayout() {
         <header className="topbar">
           <input type="search" placeholder="Rechercher un QR code..." />
           <div className="user">
-            <span className="avatar">JD</span>
-            <span>Bonjour, Jean Dupont</span>
+            <span className="avatar">{initials}</span>
+            <span>Bonjour, {name}</span>
           </div>
         </header>
 
