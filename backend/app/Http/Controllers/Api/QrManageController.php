@@ -27,6 +27,10 @@ class QrManageController extends Controller
         $qr->update($request->validate([
             'max_scans' => ['sometimes', 'nullable', 'integer', 'min:1'],
             'is_active' => ['sometimes', 'boolean'],
+        ], [
+            'max_scans.integer' => 'La limite de scans doit être un nombre entier.',
+            'max_scans.min' => 'La limite de scans doit être au moins égale à :min.',
+            'is_active.boolean' => "Le statut d'activation doit être un booléen (vrai ou faux).",
         ]));
 
         return $qr;

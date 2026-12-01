@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 // Routes publiques d'authentification
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 });
 
 // Routes protégées par Sanctum

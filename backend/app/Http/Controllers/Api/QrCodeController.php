@@ -24,6 +24,18 @@ class QrCodeController extends Controller
             'type' => ['required', 'in:url,text'],
             'content' => $contentRules,
             'max_scans' => ['nullable', 'integer', 'min:1'], // vide = illimité
+        ], [
+            'name.required' => 'Le nom du QR code est obligatoire.',
+            'name.string' => 'Le nom du QR code doit être une chaîne de caractères.',
+            'name.max' => 'Le nom du QR code ne doit pas dépasser 255 caractères.',
+            'type.required' => 'Le type de QR code est obligatoire.',
+            'type.in' => 'Le type de QR code doit être « url » ou « text ».',
+            'content.required' => 'Le contenu du QR code est obligatoire.',
+            'content.string' => 'Le contenu du QR code doit être une chaîne de caractères.',
+            'content.max' => 'Le contenu du QR code ne doit pas dépasser 2000 caractères.',
+            'content.url' => 'Le contenu doit être une URL valide commençant par http:// ou https://.',
+            'max_scans.integer' => 'La limite de scans doit être un nombre entier.',
+            'max_scans.min' => 'La limite de scans doit être au moins égale à :min.',
         ]);
 
         $qrCode = $request->user()->qrCodes()->create([

@@ -27,6 +27,21 @@ class ProfileController extends Controller
             ],
             'current_password' => ['required_with:password', 'string'],
             'password' => ['sometimes', 'required', 'string', 'confirmed', Password::min(8)],
+        ], [
+            'name.required' => 'Le nom est obligatoire.',
+            'name.string' => 'Le nom doit être une chaîne de caractères.',
+            'name.max' => 'Le nom ne doit pas dépasser 255 caractères.',
+            'email.required' => "L'adresse e-mail est obligatoire.",
+            'email.string' => "L'adresse e-mail doit être une chaîne de caractères.",
+            'email.email' => "Veuillez saisir une adresse e-mail valide.",
+            'email.max' => "L'adresse e-mail ne doit pas dépasser 255 caractères.",
+            'email.unique' => 'Cette adresse e-mail est déjà utilisée.',
+            'current_password.required_with' => 'Le mot de passe actuel est obligatoire pour modifier le mot de passe.',
+            'current_password.string' => 'Le mot de passe actuel doit être une chaîne de caractères.',
+            'password.required' => 'Le nouveau mot de passe est obligatoire.',
+            'password.string' => 'Le nouveau mot de passe doit être une chaîne de caractères.',
+            'password.confirmed' => 'La confirmation du nouveau mot de passe ne correspond pas.',
+            'password.min' => 'Le nouveau mot de passe doit contenir au moins :min caractères.',
         ]);
 
         if (array_key_exists('password', $validated)) {
