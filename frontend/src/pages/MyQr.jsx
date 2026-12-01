@@ -56,4 +56,4 @@ export default function MyQr() {
       ))}
     </div>
   );
-}
+salomontossou92@gmail.com
