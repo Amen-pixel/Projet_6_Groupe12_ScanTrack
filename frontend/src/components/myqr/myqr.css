@@ -1,0 +1,19 @@
+.myqr-page { max-width: 800px; margin: 0 auto; padding: 16px; }
+.myqr-intro { color: #6b7280; margin-bottom: 20px; }
+.myqr-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.myqr-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.myqr-head h3 { margin: 0; }
+.myqr-badge { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.myqr-badge.on { background: #dcfce7; color: #15803d; }
+.myqr-badge.off { background: #e5e7eb; color: #4b5563; }
+.myqr-meta { color: #6b7280; font-size: 13px; word-break: break-all; }
+.myqr-bar { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin: 6px 0 14px; }
+.myqr-bar span { display: block; height: 100%; background: #4f46e5; }
+.myqr-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.myqr-actions label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.myqr-actions input { width: 110px; padding: 7px; border: 1px solid #d1d5db; border-radius: 6px; }
+.myqr-actions button { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; cursor: pointer; }
+.myqr-actions button:disabled { color: #9ca3af; cursor: not-allowed; }
+.myqr-actions a { color: #4f46e5; font-size: 14px; padding: 8px 4px; }
+.myqr-error { color: #b91c1c; font-size: 13px; margin: 8px 0 0; }
+.myqr-empty { padding: 24px; text-align: center; color: #6b7280; }
