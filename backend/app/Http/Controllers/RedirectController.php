@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\QrCode;
 use App\Models\Scan;
+use App\Services\GeoLocator;
 use Illuminate\Http\Request;
 
 class RedirectController extends Controller
@@ -34,13 +35,27 @@ class RedirectController extends Controller
             return $this->unavailable('La limite de scans de ce QR code est atteinte.');
         }
 
-        Scan::create([
+        $scan = Scan::create([
             'qr_code_id' => $qr->id,
             'ip_address' => $request->ip(),
             'device' => preg_match('/Mobile|Android|iPhone/i', (string) $request->userAgent()) ? 'mobile' : 'desktop',
             'user_agent' => $request->userAgent(),
             'scanned_at' => now(),
         ]);
+
+        // Pays et ville sont cherchés après l'envoi de la réponse : le visiteur n'attend pas
+        $ip = $request->ip();
+        dispatch(function () use ($scan, $ip) {
+            $geo = app(GeoLocator::class)->locate($ip);
+            if ($geo) {
+                $scan->update([
+                    'country' => $geo['country'] ?? null,
+                    'city' => $geo['city'] ?? null,
+                    'latitude' => $geo['lat'] ?? null,
+                    'longitude' => $geo['lon'] ?? null,
+                ]);
+            }
+        })->afterResponse();
 
         // Texte : on l'affiche. Lien : on redirige.
         if ($qr->type === 'text') {
