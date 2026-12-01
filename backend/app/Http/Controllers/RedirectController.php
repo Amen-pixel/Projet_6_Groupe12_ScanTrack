@@ -16,8 +16,13 @@ class RedirectController extends Controller
             return $this->unavailable('Ce QR code est désactivé.');
         }
 
-        // Pour l'instant on ne redirige que vers des adresses web
-        abort_unless(preg_match('#^https?://#i', $qr->content), 404);
+        // Seuls les types url et text sont gérés pour l'instant
+        abort_unless(in_array($qr->type, ['url', 'text']), 404);
+
+        // Une adresse web doit commencer par http:// ou https://
+        if ($qr->type === 'url') {
+            abort_unless(preg_match('#^https?://#i', $qr->content), 404);
+        }
 
         // +1 seulement si la limite n'est pas atteinte : une seule requête SQL,
         // donc deux scans simultanés ne peuvent pas dépasser la limite
@@ -36,6 +41,11 @@ class RedirectController extends Controller
             'user_agent' => $request->userAgent(),
             'scanned_at' => now(),
         ]);
+
+        // Texte : on l'affiche. Lien : on redirige.
+        if ($qr->type === 'text') {
+            return view('qr.text', ['text' => $qr->content]);
+        }
 
         return redirect()->away($qr->content);
     }
