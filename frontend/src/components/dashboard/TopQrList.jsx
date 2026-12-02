@@ -14,7 +14,7 @@ export default function TopQrList({ qrs }) {
 
       <ol className="top-list">
         {sorted.map((qr, i) => (
-          <li key={qr.name}>
+          <li key={qr.id ?? qr.name}>
             <div className="top-row">
               <span>{i + 1}. {qr.name}</span>
               <span>{qr.scans} scans</span>
