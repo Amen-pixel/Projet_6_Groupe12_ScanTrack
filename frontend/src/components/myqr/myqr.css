@@ -19,3 +19,8 @@
 .qrd-zones { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14px; }
 .qrd-zones li { display: flex; justify-content: space-between; padding: 4px 0; }
 @media (max-width: 800px) { .qrd-grid { grid-template-columns: 1fr; } }
+.qrd-page { max-width: 1100px; }
+.qrd-grid { grid-template-columns: 340px 1fr; }
+.qrd-sticky { position: sticky; top: 90px; }
+.qrd-form label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; font-size: 13px; font-weight: 600; color: var(--night); }
+.qrd-ok { color: #047857; font-size: 13px; font-weight: 600; }
