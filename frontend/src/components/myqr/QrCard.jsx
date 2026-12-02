@@ -6,7 +6,7 @@ import api from "../../api/client";
 const SCAN_BASE = import.meta.env.VITE_SCAN_BASE_URL || "http://127.0.0.1:8000";
 const TYPES = { url: "Lien", text: "Texte", email: "E-mail", sms: "SMS", wifi: "WiFi", vcard: "Carte de contact" };
 
-export default function QrCard({ qr, onUpdate }) {
+export default function QrCard({ qr, onUpdate, detail = true }) {
   const [draft, setDraft] = useState(qr.max_scans ?? "");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -30,6 +30,7 @@ export default function QrCard({ qr, onUpdate }) {
   const saveLimit = () => update({ max_scans: draft === "" ? null : Number(draft) });
   const changed = String(draft) !== String(qr.max_scans ?? "");
   const percent = qr.max_scans ? Math.min(100, Math.round((qr.scan_count / qr.max_scans) * 100)) : 0;
+  const remaining = qr.max_scans ? Math.max(0, qr.max_scans - qr.scan_count) : null;
 
   return (
     <article className="myqr-card">
@@ -43,7 +44,8 @@ export default function QrCard({ qr, onUpdate }) {
         {TYPES[qr.type] || qr.type} · {SCAN_BASE}/r/{qr.short_code}
       </p>
       <p>
-        {qr.scan_count} scan(s){qr.max_scans ? ` sur ${qr.max_scans}` : " · illimité"}
+        {qr.scan_count} scan(s)
+        {qr.max_scans ? ` sur ${qr.max_scans} · ${remaining} restant(s)` : " · illimité"}
       </p>
       {qr.max_scans ? (
         <div className="myqr-bar">
@@ -68,6 +70,7 @@ export default function QrCard({ qr, onUpdate }) {
         <button type="button" onClick={() => update({ is_active: !qr.is_active })} disabled={saving}>
           {qr.is_active ? "Désactiver" : "Activer"}
         </button>
+        {detail && <Link to={`/qr/${qr.id}`}>Voir le détail</Link>}
         <Link to={`/historique?qr=${qr.id}`}>Voir l'historique</Link>
       </div>
       {error && <p className="myqr-error">{error}</p>}

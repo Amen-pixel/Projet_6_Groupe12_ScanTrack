@@ -27,6 +27,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     // Profil
+    Route::get('/profile', [ProfileController::class, 'show']);
     Route::put('/profile', [ProfileController::class, 'update']);
     Route::patch('/profile', [ProfileController::class, 'update']);
 

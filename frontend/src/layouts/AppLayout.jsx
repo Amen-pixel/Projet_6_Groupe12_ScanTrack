@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import './AppLayout.css'
 
@@ -11,7 +12,12 @@ const links = [
 ]
 
 export default function AppLayout() {
-  const user = JSON.parse(localStorage.getItem('user') || 'null')
+  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user') || 'null'))
+  useEffect(() => {
+    const refresh = () => setUser(JSON.parse(localStorage.getItem('user') || 'null'))
+    window.addEventListener('user-updated', refresh)
+    return () => window.removeEventListener('user-updated', refresh)
+  }, [])
   const name = user?.name || 'Utilisateur'
   const initials = name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()
   return (
