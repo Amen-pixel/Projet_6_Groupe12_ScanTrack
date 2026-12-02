@@ -17,8 +17,7 @@ class RedirectController extends Controller
             return $this->unavailable('Ce QR code est désactivé.');
         }
 
-        // Seuls les types url et text sont gérés pour l'instant
-        abort_unless(in_array($qr->type, ['url', 'text']), 404);
+        abort_unless(in_array($qr->type, ['url', 'text', 'email', 'sms', 'wifi', 'vcard']), 404);
 
         // Une adresse web doit commencer par http:// ou https://
         if ($qr->type === 'url') {
@@ -57,12 +56,68 @@ class RedirectController extends Controller
             }
         })->afterResponse();
 
-        // Texte : on l'affiche. Lien : on redirige.
-        if ($qr->type === 'text') {
-            return view('qr.text', ['text' => $qr->content]);
-        }
+        // Les types e-mail, SMS, WiFi et vCard gardent leurs champs en JSON
+        $info = json_decode($qr->content, true) ?? [];
 
-        return redirect()->away($qr->content);
+        return match ($qr->type) {
+            'url' => redirect()->away($qr->content),
+            'text' => view('qr.text', ['text' => $qr->content]),
+            'email' => view('qr.action', [
+                'title' => 'Envoyer un e-mail',
+                'label' => 'Ouvrir ma messagerie',
+                'link' => $this->link('mailto:'.($info['to'] ?? ''), [
+                    'subject' => $info['subject'] ?? null,
+                    'body' => $info['body'] ?? null,
+                ]),
+            ]),
+            'sms' => view('qr.action', [
+                'title' => 'Envoyer un SMS',
+                'label' => 'Ouvrir mes messages',
+                'link' => $this->link('sms:'.($info['phone'] ?? ''), ['body' => $info['message'] ?? null]),
+            ]),
+            'wifi' => view('qr.wifi', [
+                'ssid' => $info['ssid'] ?? '',
+                'password' => $info['password'] ?? '',
+                'security' => $info['security'] ?? 'WPA',
+            ]),
+            'vcard' => response($this->vcard($info), 200, [
+                'Content-Type' => 'text/vcard; charset=utf-8',
+                'Content-Disposition' => 'attachment; filename="contact.vcf"',
+            ]),
+        };
+    }
+
+    // Construit un lien mailto: ou sms: avec ses paramètres
+    private function link(string $base, array $params): string
+    {
+        $query = http_build_query(array_filter($params), '', '&', PHP_QUERY_RFC3986);
+
+        return $query ? "$base?$query" : $base;
+    }
+
+    // Fabrique le fichier de contact (.vcf)
+    private function vcard(array $i): string
+    {
+        $c = fn ($v) => str_replace(["\r", "\n", ';'], [' ', ' ', '\;'], (string) ($v ?? ''));
+
+        $lines = [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            'N:'.$c($i['last_name'] ?? '').';'.$c($i['first_name'] ?? '').';;;',
+            'FN:'.trim($c($i['first_name'] ?? '').' '.$c($i['last_name'] ?? '')),
+        ];
+        if (! empty($i['company'])) {
+            $lines[] = 'ORG:'.$c($i['company']);
+        }
+        if (! empty($i['phone'])) {
+            $lines[] = 'TEL;TYPE=CELL:'.$c($i['phone']);
+        }
+        if (! empty($i['email'])) {
+            $lines[] = 'EMAIL:'.$c($i['email']);
+        }
+        $lines[] = 'END:VCARD';
+
+        return implode("\r\n", $lines)."\r\n";
     }
 
     private function unavailable(string $message)

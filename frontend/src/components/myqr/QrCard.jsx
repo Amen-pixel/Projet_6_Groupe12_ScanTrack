@@ -4,7 +4,7 @@ import api from "../../api/client";
 
 // Adresse publique du serveur qui traite les scans (route /r/{code})
 const SCAN_BASE = import.meta.env.VITE_SCAN_BASE_URL || "http://127.0.0.1:8000";
-const TYPES = { url: "Lien", text: "Texte" };
+const TYPES = { url: "Lien", text: "Texte", email: "E-mail", sms: "SMS", wifi: "WiFi", vcard: "Carte de contact" };
 
 export default function QrCard({ qr, onUpdate }) {
   const [draft, setDraft] = useState(qr.max_scans ?? "");

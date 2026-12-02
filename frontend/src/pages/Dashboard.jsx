@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import api from '../api/client'
 import StatCard from '../components/dashboard/StatCard'
 import RecentQrTable from '../components/dashboard/RecentQrTable'
 import TopQrList from '../components/dashboard/TopQrList'
@@ -7,76 +8,115 @@ import GeoMap from '../components/dashboard/GeoMap'
 import './Dashboard.css'
 
 const periods = [7, 30, 90]
+const TYPES = { url: 'URL', text: 'Texte', email: 'E-mail', sms: 'SMS', wifi: 'Wi-Fi', vcard: 'vCard' }
 
-const stats = [
-  { label: 'QR codes créés', value: '24', change: '+12 % sur la période' },
-  { label: 'Scans totaux', value: '1 284', change: '+18 % sur la période' },
-  { label: 'QR actifs', value: '18', change: '+5 % sur la période' },
-  { label: 'Scans ce mois', value: '356', change: '+22 % sur la période' },
-]
+const iso = (d) => d.toISOString().slice(0, 10)
+const daysAgo = (n) => {
+  const d = new Date()
+  d.setDate(d.getDate() - n)
+  return iso(d)
+}
+const monthStart = () => {
+  const d = new Date()
+  d.setDate(1)
+  return iso(d)
+}
+const shortDay = (s) =>
+  new Date(`${s}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
 
-const qrs = [
-  { name: 'Site web', sub: 'scantrack.app', type: 'URL', status: 'Actif', scans: 428, limit: 1000 },
-  { name: 'Wi-Fi invité', sub: 'Réseau : ScanTrack', type: 'Wi-Fi', status: 'Actif', scans: 312, limit: 500 },
-  { name: 'Carte de visite', sub: 'Jean Dupont', type: 'vCard', status: 'Actif', scans: 247, limit: null },
-]
-
-const scansByDay = [
-  { day: '5 déc', scans: 100 },
-  { day: '6 déc', scans: 205 },
-  { day: '7 déc', scans: 235 },
-  { day: '8 déc', scans: 180 },
-  { day: '9 déc', scans: 265 },
-  { day: '10 déc', scans: 340 },
-  { day: '11 déc', scans: 290 },
-]
-
-const countries = [
-  { name: 'Bénin', percent: 45, position: [6.37, 2.39] },
-  { name: 'France', percent: 30, position: [48.85, 2.35] },
-  { name: "Côte d'Ivoire", percent: 15, position: [5.36, -4.01] },
-  { name: 'Autres', percent: 10, position: null },
-]
+// Transforme les réponses de l'API en données pour les composants
+function build({ qrs, stats, month }, period) {
+  const active = qrs.filter((q) => q.is_active).length
+  return {
+    cards: [
+      { label: 'QR codes créés', value: String(qrs.length), change: '' },
+      { label: 'QR actifs', value: String(active), change: `${qrs.length - active} désactivé(s)` },
+      { label: `Scans (${period} jours)`, value: String(stats.total), change: '' },
+      { label: 'Scans ce mois', value: String(month.total), change: '' },
+    ],
+    recent: qrs.slice(0, 5).map((q) => ({
+      id: q.id,
+      name: q.name,
+      sub: ['url', 'text'].includes(q.type)
+        ? q.content.length > 32 ? `${q.content.slice(0, 32)}…` : q.content
+        : TYPES[q.type] || q.type,
+      type: TYPES[q.type] || q.type,
+      status: q.is_active ? 'Actif' : 'Désactivé',
+      scans: q.scan_count,
+      limit: q.max_scans,
+    })),
+    top: stats.top_qr.map((t) => ({ id: t.qr_id, name: t.name, scans: t.count })),
+    byDay: stats.by_day.map((d) => ({ day: shortDay(d.date), scans: d.count })),
+    countries: stats.by_zone.map((z) => ({
+      name: z.country,
+      percent: stats.total ? Math.round((z.count / stats.total) * 100) : 0,
+      position: z.lat != null && z.lon != null ? [Number(z.lat), Number(z.lon)] : null,
+    })),
+  }
+}
 
 export default function Dashboard() {
   const [period, setPeriod] = useState(7)
+  const [data, setData] = useState(null)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    let cancelled = false
+    setError('')
+    Promise.all([
+      api.get('/qr'),
+      api.get('/scans/stats', { params: { from: daysAgo(period - 1) } }),
+      api.get('/scans/stats', { params: { from: monthStart() } }),
+    ])
+      .then(([qr, stats, month]) => {
+        if (!cancelled) setData({ qrs: qr.data, stats: stats.data, month: month.data })
+      })
+      .catch(() => {
+        if (!cancelled) setError('Impossible de charger le tableau de bord. Réessaie.')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [period])
+
+  const v = data ? build(data, period) : null
 
   return (
     <div className="dashboard">
       <div className="dash-header">
         <div>
           <h1>Tableau de bord</h1>
-          <p className="muted">Suivez et gérez vos QR codes · Données d'exemple</p>
+          <p className="muted">Suivez et gérez vos QR codes</p>
         </div>
-
         <div className="period-switch">
           {periods.map((p) => (
-            <button
-              key={p}
-              className={p === period ? 'active' : ''}
-              onClick={() => setPeriod(p)}
-            >
+            <button key={p} className={p === period ? 'active' : ''} onClick={() => setPeriod(p)}>
               {p} jours
             </button>
           ))}
         </div>
       </div>
 
-      <div className="stat-grid">
-        {stats.map((s) => (
-          <StatCard key={s.label} {...s} />
-        ))}
-      </div>
+      {error && <p className="muted">{error}</p>}
+      {!v && !error && <p className="muted">Chargement…</p>}
 
-        <div className="dash-row dash-row-even">
-          <ScansChart data={scansByDay} />
-          <GeoMap countries={countries} />
-         </div>
-
-      <div className="dash-row">
-        <RecentQrTable qrs={qrs} />
-        <TopQrList qrs={qrs} />
-      </div>
+      {v && (
+        <>
+          <div className="stat-grid">
+            {v.cards.map((s) => (
+              <StatCard key={s.label} {...s} />
+            ))}
+          </div>
+          <div className="dash-row dash-row-even">
+            <ScansChart data={v.byDay} />
+            <GeoMap countries={v.countries} />
+          </div>
+          <div className="dash-row">
+            <RecentQrTable qrs={v.recent} />
+            <TopQrList qrs={v.top} />
+          </div>
+        </>
+      )}
     </div>
   )
 }

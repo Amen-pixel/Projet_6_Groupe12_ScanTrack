@@ -12,26 +12,61 @@ class QrCodeController extends Controller
 {
     public function store(Request $request): JsonResponse
     {
-        $contentRules = ['required', 'string', 'max:2000'];
+        $type = $request->input('type');
 
-        // Pour le type URL, le contenu doit être une adresse web valide
-        if ($request->input('type') === 'url') {
-            $contentRules[] = 'url:http,https';
-        }
+        // Champs propres à chaque type de QR code
+        $fields = match ($type) {
+            'url' => ['content' => ['required', 'string', 'max:2000', 'url:http,https']],
+            'text' => ['content' => ['required', 'string', 'max:2000']],
+            'email' => [
+                'to' => ['required', 'email', 'max:255'],
+                'subject' => ['nullable', 'string', 'max:200'],
+                'body' => ['nullable', 'string', 'max:1000'],
+            ],
+            'sms' => [
+                'phone' => ['required', 'string', 'max:30'],
+                'message' => ['nullable', 'string', 'max:500'],
+            ],
+            'wifi' => [
+                'ssid' => ['required', 'string', 'max:100'],
+                'password' => ['nullable', 'string', 'max:100'],
+                'security' => ['required', 'in:WPA,WEP,nopass'],
+            ],
+            'vcard' => [
+                'first_name' => ['required', 'string', 'max:100'],
+                'last_name' => ['nullable', 'string', 'max:100'],
+                'phone' => ['nullable', 'string', 'max:30'],
+                'email' => ['nullable', 'email', 'max:255'],
+                'company' => ['nullable', 'string', 'max:100'],
+            ],
+            default => [],
+        };
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'type' => ['required', 'in:url,text'],
-            'content' => $contentRules,
+            'type' => ['required', 'in:url,text,email,sms,wifi,vcard'],
             'max_scans' => ['nullable', 'integer', 'min:1'], // vide = illimité
+            'foreground_color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'background_color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            ...$fields,
         ]);
 
+        // URL et texte : contenu tel quel. Autres types : les champs sont gardés en JSON.
+        $content = in_array($type, ['url', 'text'])
+            ? $data['content']
+            : json_encode(array_intersect_key($data, $fields), JSON_UNESCAPED_UNICODE);
+
         $qrCode = $request->user()->qrCodes()->create([
-            ...$data,
+            'name' => $data['name'],
+            'type' => $type,
+            'content' => $content,
+            'max_scans' => $data['max_scans'] ?? null,
+            'foreground_color' => $data['foreground_color'] ?? '#000000',
+            'background_color' => $data['background_color'] ?? '#FFFFFF',
             'short_code' => $this->generateShortCode(),
         ]);
 
-        // refresh() recharge les valeurs par défaut (scan_count, couleurs...)
+        // refresh() recharge les valeurs par défaut (scan_count...)
         return response()->json($qrCode->refresh(), 201);
     }
 

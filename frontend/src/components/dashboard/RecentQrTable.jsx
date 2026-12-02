@@ -26,7 +26,7 @@ export default function RecentQrTable({ qrs }) {
           </thead>
           <tbody>
             {qrs.map((qr) => (
-              <tr key={qr.name}>
+              <tr key={qr.id ?? qr.name}>
                 <td>
                   <strong>{qr.name}</strong>
                   <div className="muted small">{qr.sub}</div>

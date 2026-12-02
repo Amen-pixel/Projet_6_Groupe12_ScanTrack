@@ -73,7 +73,7 @@ class ScanController extends Controller
                 ->get(),
             'by_zone' => (clone $base)
                 ->whereNotNull('country')
-                ->selectRaw('country, count(*) as count')
+                ->selectRaw('country, count(*) as count, avg(latitude) as lat, avg(longitude) as lon')
                 ->groupBy('country')
                 ->orderByDesc('count')
                 ->get(),
