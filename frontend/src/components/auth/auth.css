@@ -1,13 +1,28 @@
-.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f3f4fa; padding: 16px; }
-.auth-card { width: 100%; max-width: 400px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; }
-.auth-card h1 { margin: 0 0 4px; font-size: 24px; }
-.auth-sub { margin: 0 0 20px; color: #6b7280; font-size: 14px; }
-.auth-card label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; font-size: 14px; }
-.auth-card input { padding: 9px; border: 1px solid #d1d5db; border-radius: 6px; }
-.auth-error { color: #b91c1c; font-size: 13px; }
-.auth-btn { width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #4f46e5; color: #fff; cursor: pointer; }
-.auth-btn:disabled { background: #9ca3af; cursor: not-allowed; }
-.auth-btn-outline { background: #fff; color: #b91c1c; border: 1px solid #fca5a5; }
-.auth-switch { margin: 16px 0 0; font-size: 14px; text-align: center; }
-.auth-switch a { color: #4f46e5; }
-.auth-info { margin: 0 0 16px; font-size: 15px; line-height: 1.6; }
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(900px 500px at 12% 0%, rgba(56, 189, 248, 0.38), transparent 60%),
+    radial-gradient(700px 500px at 100% 100%, rgba(139, 92, 246, 0.38), transparent 60%),
+    var(--night);
+}
+.auth-card { width: 100%; max-width: 420px; padding: 34px; background: #fff; border-radius: 22px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4); }
+.auth-card h1 { margin: 0 0 6px; font-size: 26px; font-weight: 800; }
+.auth-card h1::before {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--sky), var(--violet));
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.4);
+}
+.auth-sub { margin: 0 0 22px; font-size: 14px; color: var(--muted); }
+.auth-card label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; font-size: 13px; font-weight: 600; color: var(--night); }
+.auth-btn { width: 100%; }
+.auth-switch { margin: 18px 0 0; font-size: 14px; text-align: center; color: var(--muted); }
+.auth-info { margin: 0 0 16px; font-size: 15px; line-height: 1.7; }

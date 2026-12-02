@@ -34,9 +34,9 @@ export default function ScansChart({ data }) {
             <Area
               type="monotone"
               dataKey="scans"
-              stroke="#4f46e5"
+              stroke="#06B6D4"
               strokeWidth={2}
-              fill="#4f46e5"
+              fill="#06B6D4"
               fillOpacity={0.12}
             />
           </AreaChart>
