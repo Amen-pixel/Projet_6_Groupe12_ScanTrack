@@ -3,6 +3,7 @@ import AppLayout from './layouts/AppLayout'
 import RequireAuth from './components/auth/RequireAuth'
 import Dashboard from './pages/Dashboard'
 import MyQr from './pages/MyQr'
+import QrDetail from './pages/QrDetail'
 import CreateQr from './pages/CreateQr'
 import History from './pages/History'
 import Stats from './pages/Stats'
@@ -18,6 +19,7 @@ export default function App() {
       <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/qr" element={<MyQr />} />
+        <Route path="/qr/:id" element={<QrDetail />} />
         <Route path="/qr/nouveau" element={<CreateQr />} />
         <Route path="/historique" element={<History />} />
         <Route path="/statistiques" element={<Stats />} />

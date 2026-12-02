@@ -10,3 +10,12 @@
 .myqr-actions input { width: 120px; }
 .myqr-actions a { padding: 9px 4px; font-size: 14px; font-weight: 600; }
 .myqr-empty { padding: 32px; text-align: center; background: #fff; border: 1px dashed var(--border); border-radius: var(--radius); }
+
+.qrd-page { max-width: 980px; }
+.qrd-back { display: inline-block; margin: 14px 0 4px; font-size: 14px; font-weight: 600; }
+.qrd-grid { display: grid; grid-template-columns: 290px 1fr; gap: 16px; margin: 16px 0; align-items: start; }
+.qrd-card { padding: 20px; }
+.qrd-card h3 { margin: 0 0 14px; font-size: 15px; }
+.qrd-zones { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14px; }
+.qrd-zones li { display: flex; justify-content: space-between; padding: 4px 0; }
+@media (max-width: 800px) { .qrd-grid { grid-template-columns: 1fr; } }
