@@ -48,6 +48,7 @@ class QrCodeController extends Controller
             'max_scans' => ['nullable', 'integer', 'min:1'], // vide = illimité
             'foreground_color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'background_color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            ...QrCode::styleRules(),
             ...$fields,
         ]);
 
@@ -63,11 +64,13 @@ class QrCodeController extends Controller
             'max_scans' => $data['max_scans'] ?? null,
             'foreground_color' => $data['foreground_color'] ?? '#000000',
             'background_color' => $data['background_color'] ?? '#FFFFFF',
+            'style' => $data['style'] ?? null,
+            'logo_data' => $data['logo'] ?? null,
             'short_code' => $this->generateShortCode(),
         ]);
 
         // refresh() recharge les valeurs par défaut (scan_count...)
-        return response()->json($qrCode->refresh(), 201);
+        return response()->json($qrCode->refresh()->makeVisible('logo_data'), 201);
     }
 
     // Génère un code court qui n'existe pas encore dans la base

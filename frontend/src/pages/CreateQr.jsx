@@ -1,6 +1,8 @@
 import { useState } from "react";
 import api from "../api/client";
-import QrPreview from "../components/create/QrPreview";
+import StyledQr from "../components/qrstyle/StyledQr";
+import StyleEditor from "../components/qrstyle/StyleEditor";
+import { DEFAULT_DESIGN, designToPayload } from "../components/qrstyle/styleUtils";
 import "../components/create/create.css";
 
 // Adresse publique du serveur qui traite les scans (route /r/{code})
@@ -42,40 +44,25 @@ const FIELDS = {
   ],
 };
 
-const empty = {
-  name: "",
-  type: "url",
-  max_scans: "",
-  foreground_color: "#000000",
-  background_color: "#FFFFFF",
-  security: "WPA",
-};
-
-// Luminosité d'une couleur (pour vérifier que le QR restera lisible)
-const lum = (hex) => {
-  const [r, g, b] = [1, 3, 5]
-    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const contrast = (a, b) => {
-  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
+const emptyForm = { name: "", type: "url", max_scans: "", security: "WPA" };
 
 export default function CreateQr() {
-  const [form, setForm] = useState(empty);
+  const [form, setForm] = useState(emptyForm);
+  const [design, setDesign] = useState(DEFAULT_DESIGN);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
   const [created, setCreated] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+  const set = (key) => (e) => {
+    setForm({ ...form, [key]: e.target.value });
+    setCreated(null);
+  };
+  const changeDesign = (next) => {
+    setDesign(next);
+    setCreated(null);
+  };
   const err = (key) => errors[key]?.[0];
-
-  const fg = form.foreground_color;
-  const bg = form.background_color;
-  const lowContrast = contrast(fg, bg) < 3 || lum(fg) > lum(bg);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -83,12 +70,7 @@ export default function CreateQr() {
     setErrors({});
     setMessage("");
 
-    const body = {
-      name: form.name,
-      type: form.type,
-      foreground_color: fg,
-      background_color: bg,
-    };
+    const body = { name: form.name, type: form.type, ...designToPayload(design) };
     if (form.max_scans !== "") body.max_scans = Number(form.max_scans);
     // On n'envoie que les champs du type choisi, et seulement s'ils sont remplis
     FIELDS[form.type].forEach(({ key }) => {
@@ -98,7 +80,7 @@ export default function CreateQr() {
     try {
       const { data } = await api.post("/qr", body);
       setCreated(data);
-      setForm(empty);
+      setForm(emptyForm);
     } catch (error) {
       const status = error.response?.status;
       if (status === 422) setErrors(error.response.data.errors || {});
@@ -109,10 +91,10 @@ export default function CreateQr() {
     }
   };
 
-  const link = created ? `${SCAN_BASE}/r/${created.short_code}` : "";
+  const link = created ? `${SCAN_BASE}/r/${created.short_code}` : `${SCAN_BASE}/r/apercu`;
 
   return (
-    <div className="create-page">
+    <div className="create-page" style={{ maxWidth: 1100 }}>
       <h2>Créer un QR code</h2>
       <div className="create-grid">
         <form className="create-form" onSubmit={submit}>
@@ -156,28 +138,14 @@ export default function CreateQr() {
             </label>
           ))}
 
-          <div className="create-colors">
-            <label>
-              Couleur des points
-              <input type="color" value={fg} onChange={set("foreground_color")} />
-            </label>
-            <label>
-              Couleur du fond
-              <input type="color" value={bg} onChange={set("background_color")} />
-            </label>
-          </div>
-          {lowContrast && (
-            <p className="create-error">
-              Attention : le QR risque de ne pas se scanner. Mets une couleur foncée sur un fond clair.
-            </p>
-          )}
-
           <label>
             Limite de scans (facultatif)
-            <input type="number" min="1" value={form.max_scans} onChange={set("max_scans")} />
+            <input type="number" min="1" value={form.max_scans || ""} onChange={set("max_scans")} />
             <span className="create-hint">Laisser vide pour un nombre de scans illimité.</span>
             {err("max_scans") && <span className="create-error">{err("max_scans")}</span>}
           </label>
+
+          <StyleEditor design={design} onChange={changeDesign} />
 
           {message && <p className="create-error">{message}</p>}
           <button className="create-btn" disabled={loading}>
@@ -185,13 +153,15 @@ export default function CreateQr() {
           </button>
         </form>
 
-        {created && (
-          <div className="create-result">
-            <h3>QR code créé : {created.name}</h3>
-            <QrPreview link={link} fg={created.foreground_color} bg={created.background_color} />
+        <aside className="create-result create-sticky">
+          <h3>{created ? `QR code créé : ${created.name}` : "Aperçu en direct"}</h3>
+          <StyledQr link={link} design={design} />
+          {created ? (
             <p className="create-link">{link}</p>
-          </div>
-        )}
+          ) : (
+            <p className="create-hint">Aperçu : le vrai lien est généré à la création.</p>
+          )}
+        </aside>
       </div>
     </div>
   );

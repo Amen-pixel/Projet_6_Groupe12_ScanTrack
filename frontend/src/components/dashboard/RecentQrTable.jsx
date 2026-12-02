@@ -46,7 +46,7 @@ export default function RecentQrTable({ qrs }) {
                     'Illimité'
                   )}
                 </td>
-                <td><button className="btn-outline">Modifier</button></td>
+                <td><Link to={`/qr/${qr.id}`} className="btn-outline">Modifier</Link></td>
               </tr>
             ))}
           </tbody>
