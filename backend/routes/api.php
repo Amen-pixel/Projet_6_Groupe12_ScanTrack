@@ -1,7 +1,5 @@
 <?php
 
-use App\Http\Controllers\ScanHistoryController;
-use App\Http\Controllers\ScanStatisticsController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\QrCodeController;
@@ -11,20 +9,18 @@ use App\Http\Controllers\DashboardController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Routes publiques
+// Routes publiques d'authentification
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
 });
 
-// Routes protegees
+// Routes protégées par Sanctum
 Route::middleware('auth:sanctum')->group(function () {
-
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
 
-    // Authentification
     Route::prefix('auth')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
         Route::get('/me', [AuthController::class, 'me']);
@@ -38,11 +34,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Tableau de bord
     Route::get('/dashboard/stats', [DashboardController::class, 'getStats']);
 
-    // Historique et statistiques de ton module
-    Route::get('/scans/history', [ScanHistoryController::class, 'index']);
-    Route::get('/scans/statistics', [ScanStatisticsController::class, 'index']);
-
-    // API scans de l'equipe
+    // Historique et statistiques des scans
     Route::get('/scans', [ScanController::class, 'index']);
     Route::get('/scans/stats', [ScanController::class, 'stats']);
     Route::get('/scans/zones', [ScanController::class, 'zones']);
