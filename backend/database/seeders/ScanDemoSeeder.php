@@ -9,17 +9,13 @@ use Faker\Factory as FakerFactory;
 
 class ScanDemoSeeder extends Seeder
 {
-    /**
-     * Génère des scans fictifs pour tester l'historique et les statistiques.
-     * Les QR codes doivent déjà exister dans la base.
-     */
     public function run(): void
     {
         $qrCodeIds = QrCode::query()->pluck('id')->all();
 
         if (empty($qrCodeIds)) {
             $this->command?->warn(
-                'Aucun QR code trouvé. Crée d’abord au moins un QR code, puis relance ce seeder.'
+                'No QR code found. Create a QR code first.'
             );
             return;
         }
@@ -27,11 +23,11 @@ class ScanDemoSeeder extends Seeder
         $faker = FakerFactory::create('fr_FR');
 
         $locations = [
-            ['country' => 'Bénin', 'city' => 'Cotonou', 'latitude' => 6.3703, 'longitude' => 2.3912],
-            ['country' => 'Bénin', 'city' => 'Abomey-Calavi', 'latitude' => 6.4485, 'longitude' => 2.3557],
-            ['country' => 'Bénin', 'city' => 'Porto-Novo', 'latitude' => 6.4969, 'longitude' => 2.6289],
-            ['country' => 'Bénin', 'city' => 'Parakou', 'latitude' => 9.3372, 'longitude' => 2.6303],
-            ['country' => 'Togo', 'city' => 'Lomé', 'latitude' => 6.1375, 'longitude' => 1.2123],
+            ['country' => 'Benin', 'city' => 'Cotonou', 'latitude' => 6.3703, 'longitude' => 2.3912],
+            ['country' => 'Benin', 'city' => 'Abomey-Calavi', 'latitude' => 6.4485, 'longitude' => 2.3557],
+            ['country' => 'Benin', 'city' => 'Porto-Novo', 'latitude' => 6.4969, 'longitude' => 2.6289],
+            ['country' => 'Benin', 'city' => 'Parakou', 'latitude' => 9.3372, 'longitude' => 2.6303],
+            ['country' => 'Togo', 'city' => 'Lome', 'latitude' => 6.1375, 'longitude' => 1.2123],
             ['country' => 'Nigeria', 'city' => 'Lagos', 'latitude' => 6.5244, 'longitude' => 3.3792],
         ];
 
@@ -55,6 +51,7 @@ class ScanDemoSeeder extends Seeder
             ]);
         }
 
-        $this->command?->info('50 scans fictifs ont été ajoutés.');
+        $this->command?->info('50 fake scans have been added.');
     }
 }
+
