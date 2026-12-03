@@ -1,0 +1,11 @@
+.sb { position: relative; width: 100%; max-width: 420px; }
+.sb input { width: 100%; max-width: none; }
+.sb-panel { position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 30; padding: 8px; background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 20px 50px rgba(11, 23, 42, 0.18); }
+.sb-title { margin: 6px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.sb-empty { margin: 0; padding: 14px 12px; font-size: 14px; color: var(--muted); }
+.sb-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 12px; text-align: left; background: transparent; border: 0; border-radius: 12px; cursor: pointer; }
+.sb-item.on { background: #F0F9FF; }
+.sb-name { display: block; font-size: 14px; font-weight: 700; color: var(--night); }
+.sb-meta { display: block; font-size: 12px; color: var(--muted); }
+.sb-foot { width: 100%; margin-top: 4px; padding: 10px 12px; text-align: left; font-size: 13px; font-weight: 700; color: var(--link); background: transparent; border: 0; border-top: 1px solid var(--border); cursor: pointer; }
+.sb-foot:hover { text-decoration: underline; }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import './AppLayout.css'
+import SearchBox from '../components/search/SearchBox'
 
 const links = [
   ['/dashboard', 'Tableau de bord'],
@@ -45,7 +46,7 @@ export default function AppLayout() {
 
       <div className="content">
         <header className="topbar">
-          <input type="search" placeholder="Rechercher un QR code..." />
+          <SearchBox />
           <div className="user">
             <span className="avatar">{initials}</span>
             <span>Bonjour, {name}</span>
