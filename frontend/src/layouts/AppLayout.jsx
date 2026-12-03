@@ -3,7 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 import './AppLayout.css'
 
 const links = [
-  ['/', 'Tableau de bord'],
+  ['/dashboard', 'Tableau de bord'],
   ['/qr', 'Mes QR codes'],
   ['/qr/nouveau', 'Créer un QR code'],
   ['/historique', 'Historique'],

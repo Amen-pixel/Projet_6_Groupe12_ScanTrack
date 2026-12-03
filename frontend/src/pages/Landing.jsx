@@ -1,0 +1,248 @@
+import { Link } from "react-router-dom";
+import StyledQr from "../components/qrstyle/StyledQr";
+import { DEFAULT_DESIGN } from "../components/qrstyle/styleUtils";
+import "./landing.css";
+
+const DEMO_LINK = window.location.origin;
+const D = (patch) => ({ ...DEFAULT_DESIGN, ...patch });
+
+const HERO_DESIGN = D({
+  fg: "#0B172A", gradient: true, gradient_color: "#8B5CF6", dots: "rounded",
+  corner_square: "extra-rounded", corner_dot: "dot", frame: "filled-bottom", frame_text: "SCAN ME", frame_color: "#0B172A",
+});
+
+const SHOWCASE = [
+  { title: "Classique", text: "Sobre et lisible partout", design: D({ fg: "#0B172A", dots: "rounded", corner_square: "extra-rounded", corner_dot: "dot" }) },
+  { title: "Océan", text: "Dégradé bleu et violet", design: D({ fg: "#0EA5E9", gradient: true, gradient_color: "#8B5CF6", dots: "dots", corner_square: "dot", corner_dot: "dot", frame: "filled-bottom", frame_text: "SCAN ME", frame_color: "#0B172A" }) },
+  { title: "Menthe", text: "Cadre contour, texte libre", design: D({ fg: "#047857", dots: "classy-rounded", corner_square: "extra-rounded", frame: "outline", frame_text: "NOTRE MENU", frame_color: "#10B981" }) },
+  { title: "Solaire", text: "Cadre plein, couleurs chaudes", design: D({ fg: "#B45309", gradient: true, gradient_color: "#F59E0B", dots: "extra-rounded", corner_dot: "dot", frame: "filled-top", frame_text: "PROMO", frame_color: "#F59E0B" }) },
+];
+
+const FEATURES = [
+  { icon: "refresh", color: ["#38BDF8", "#0EA5E9"], title: "QR codes dynamiques", text: "Changez la destination d’un QR code déjà imprimé, sans rien réimprimer. Le même code, toujours à jour." },
+  { icon: "shield", color: ["#8B5CF6", "#6D28D9"], title: "Limite de scans", text: "Fixez un nombre maximum de scans, modifiable à tout moment, ou laissez-le illimité. Activez ou désactivez un QR code en un clic." },
+  { icon: "chart", color: ["#06B6D4", "#0E7490"], title: "Statistiques en temps réel", text: "Scans par jour, QR codes les plus scannés, chiffres du mois : tout se lit d’un coup d’œil sur votre tableau de bord." },
+  { icon: "pin", color: ["#10B981", "#047857"], title: "D’où viennent vos scans", text: "Pays et ville de chaque scan, avec une carte et des filtres. La localisation est approximative, déduite de l’adresse IP." },
+  { icon: "clock", color: ["#F59E0B", "#B45309"], title: "Historique détaillé", text: "Date, heure, adresse IP, pays, ville et appareil de chaque scan, filtrables par période et par zone." },
+  { icon: "grid", color: ["#38BDF8", "#8B5CF6"], title: "Six types de QR codes", text: "Lien, texte, e-mail, SMS, WiFi et carte de contact : un seul outil pour tous vos usages." },
+];
+
+const STEPS = [
+  { title: "Créez et personnalisez", text: "Choisissez le type, saisissez votre contenu, puis habillez votre QR code : cadre, formes, couleurs, logo." },
+  { title: "Partagez et imprimez", text: "Téléchargez-le en PNG ou en SVG et placez-le sur vos supports, vitrines ou documents." },
+  { title: "Suivez et ajustez", text: "Consultez les scans, changez la destination ou la limite quand vous le souhaitez." },
+];
+
+const USES = [
+  { color: "#38BDF8", title: "Restaurants et cafés", text: "Un QR code sur chaque table pour le menu. Changez la carte du jour sans réimprimer." },
+  { color: "#8B5CF6", title: "Commerces", text: "Promotions à durée limitée : fixez un nombre de scans et désactivez l’offre quand elle se termine." },
+  { color: "#10B981", title: "Événements", text: "Programme, informations, WiFi des invités. Suivez l’affluence scan après scan." },
+  { color: "#F59E0B", title: "Professionnels", text: "Une carte de contact que vos clients ajoutent à leur téléphone en un seul scan." },
+];
+
+const FAQ = [
+  ["Puis-je changer l’adresse d’un QR code après l’avoir imprimé ?", "Oui. Le QR code contient un lien court ScanTrack : vous modifiez la destination depuis votre compte, et le code imprimé envoie vers la nouvelle adresse."],
+  ["Un QR code fonctionne-t-il sans connexion Internet ?", "Non. Pour compter et limiter les scans, le scan passe par la plateforme : le téléphone du visiteur doit avoir accès à Internet."],
+  ["Que voit le visiteur quand la limite est atteinte ?", "Une page lui indique que le QR code est désactivé ou que sa limite de scans est atteinte."],
+  ["La localisation des scans est-elle précise ?", "Elle est approximative : elle est déduite de l’adresse IP, qui peut correspondre à l’opérateur plutôt qu’à la position exacte du visiteur."],
+  ["Comment télécharger mon QR code ?", "En PNG ou en SVG, avec son cadre et son logo, à la création ou depuis la page de détail. Le SVG reste net à toutes les tailles d’impression."],
+];
+
+const PATHS = {
+  refresh: "M4 12a8 8 0 0 1 13.66-5.66L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.66 5.66L4 16M4 20v-4h4",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4",
+  chart: "M4 20V10M10 20V4M16 20v-8M22 20H2",
+  pin: "M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  clock: "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+};
+
+function Icon({ name }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={PATHS[name]} />
+    </svg>
+  );
+}
+
+export default function Landing() {
+  const loggedIn = !!localStorage.getItem("token");
+  const start = loggedIn ? "/dashboard" : "/register";
+  const startLabel = loggedIn ? "Ouvrir mon tableau de bord" : "Créer mon QR code";
+
+  return (
+    <div className="lp">
+      <header className="lp-nav">
+        <div className="lp-wrap">
+          <Link to="/" className="lp-brand"><i />ScanTrack</Link>
+          <nav className="lp-links">
+            <a href="#fonctionnalites">Fonctionnalités</a>
+            <a href="#personnalisation">Personnalisation</a>
+            <a href="#comment">Comment ça marche</a>
+            <a href="#usages">Usages</a>
+            <a href="#faq">Questions</a>
+          </nav>
+          <div className="lp-actions">
+            {loggedIn ? (
+              <Link to="/dashboard" className="lp-btn lp-btn-primary lp-btn-sm">Mon tableau de bord</Link>
+            ) : (
+              <>
+                <Link to="/login" className="lp-btn lp-btn-ghost lp-btn-sm">Se connecter</Link>
+                <Link to="/register" className="lp-btn lp-btn-primary lp-btn-sm">Commencer</Link>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <section className="lp-hero">
+        <div className="lp-wrap">
+          <div>
+            <span className="lp-pill">Plateforme de QR codes dynamiques</span>
+            <h1>
+              Créez des QR codes qui <span className="lp-grad">travaillent pour vous</span>.
+            </h1>
+            <p className="lp-lead">
+              Personnalisez-les, changez leur destination sans réimprimer, limitez les scans et suivez chaque
+              scan en temps réel, depuis un seul tableau de bord.
+            </p>
+            <div className="lp-cta-row">
+              <Link to={start} className="lp-btn lp-btn-primary">{startLabel}</Link>
+              <a href="#fonctionnalites" className="lp-btn lp-btn-ghost">Découvrir les fonctionnalités</a>
+            </div>
+            <ul className="lp-trust">
+              <li>6 types de QR codes</li>
+              <li>Statistiques en temps réel</li>
+              <li>Export PNG et SVG</li>
+            </ul>
+          </div>
+
+          <div className="lp-stage">
+            <div className="lp-qrcard">
+              <StyledQr link={DEMO_LINK} design={HERO_DESIGN} downloads={false} />
+            </div>
+            <span className="lp-chip a"><i className="lp-dot" />Limite : 500 scans</span>
+            <span className="lp-chip b">Cotonou, Bénin · à l’instant</span>
+            <span className="lp-chip c">Destination modifiée</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="fonctionnalites" className="lp-section">
+        <div className="lp-wrap">
+          <div className="lp-head">
+            <span className="lp-kicker">Fonctionnalités</span>
+            <h2>Tout ce qu’il faut pour piloter vos QR codes</h2>
+            <p>Un QR code n’est plus un simple dessin : c’est un lien que vous contrôlez et que vous mesurez.</p>
+          </div>
+          <div className="lp-grid3">
+            {FEATURES.map((f) => (
+              <article key={f.title} className="lp-card">
+                <div className="lp-icon" style={{ background: `linear-gradient(135deg, ${f.color[0]}, ${f.color[1]})` }}>
+                  <Icon name={f.icon} />
+                </div>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="personnalisation" className="lp-dark">
+        <div className="lp-wrap">
+          <div className="lp-head">
+            <span className="lp-kicker">Personnalisation</span>
+            <h2>Un QR code à l’image de votre marque</h2>
+            <p>Cadres, formes de points, marqueurs, dégradés, couleurs et logo : l’aperçu se met à jour en direct.</p>
+          </div>
+          <div className="lp-showcase">
+            {SHOWCASE.map((s) => (
+              <div key={s.title} className="lp-qrbox">
+                <StyledQr link={DEMO_LINK} design={s.design} downloads={false} />
+                <strong>{s.title}</strong>
+                <span>{s.text}</span>
+              </div>
+            ))}
+          </div>
+          <div className="lp-tags">
+            {["Cadres avec texte", "6 formes de points", "Marqueurs personnalisés", "Dégradés", "Logo au centre", "Téléchargement PNG et SVG"].map((t) => (
+              <span key={t} className="lp-tag">{t}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="comment" className="lp-section">
+        <div className="lp-wrap">
+          <div className="lp-head">
+            <span className="lp-kicker">Comment ça marche</span>
+            <h2>Prêt en trois étapes</h2>
+          </div>
+          <div className="lp-steps">
+            {STEPS.map((s, i) => (
+              <div key={s.title} className="lp-step">
+                <div className="lp-num">{i + 1}</div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="usages" className="lp-section lp-soft">
+        <div className="lp-wrap">
+          <div className="lp-head">
+            <span className="lp-kicker">Usages</span>
+            <h2>Pour tous ceux qui ont quelque chose à partager</h2>
+          </div>
+          <div className="lp-grid4">
+            {USES.map((u) => (
+              <article key={u.title} className="lp-use" style={{ borderTopColor: u.color }}>
+                <h3>{u.title}</h3>
+                <p>{u.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" className="lp-section">
+        <div className="lp-wrap">
+          <div className="lp-head">
+            <span className="lp-kicker">Questions fréquentes</span>
+            <h2>Vous vous demandez peut-être…</h2>
+          </div>
+          <div className="lp-faq">
+            {FAQ.map(([q, a]) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-cta">
+        <div className="lp-wrap">
+          <h2>Prêt à créer votre premier QR code ?</h2>
+          <p>Créez votre compte, personnalisez votre QR code et suivez vos premiers scans dès aujourd’hui.</p>
+          <Link to={start} className="lp-btn lp-btn-white">{startLabel}</Link>
+        </div>
+      </section>
+
+      <footer className="lp-footer">
+        <div className="lp-wrap">
+          <span>© 2026 ScanTrack. Tous droits réservés.</span>
+          <nav>
+            <a href="#fonctionnalites">Fonctionnalités</a>
+            <Link to="/login">Se connecter</Link>
+            <Link to="/register">Créer un compte</Link>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  );
+}

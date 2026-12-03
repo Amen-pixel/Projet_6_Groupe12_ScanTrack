@@ -8,16 +8,18 @@ import CreateQr from './pages/CreateQr'
 import History from './pages/History'
 import Stats from './pages/Stats'
 import Profile from './pages/Profile'
+import Landing from './pages/Landing'
 import Login from './pages/Login'
 import Register from './pages/Register'
 
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
-        <Route path="/" element={<Dashboard />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/qr" element={<MyQr />} />
         <Route path="/qr/:id" element={<QrDetail />} />
         <Route path="/qr/nouveau" element={<CreateQr />} />
