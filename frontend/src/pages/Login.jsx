@@ -21,7 +21,7 @@ export default function Login() {
     try {
       const { data } = await api.post("/auth/login", form);
       saveSession(data);
-      navigate("/");
+      navigate("/dashboard");
     } catch (error) {
       const res = error.response;
       if (res?.status === 401) setMessage("E-mail ou mot de passe incorrect.");
@@ -35,6 +35,7 @@ export default function Login() {
   return (
     <div className="auth-page">
       <form className="auth-card" onSubmit={submit}>
+        <Link to="/" className="auth-back">← Retour à l’accueil</Link>
         <h1>Connexion</h1>
         <p className="auth-sub">Accède à ton tableau de bord ScanTrack.</p>
 

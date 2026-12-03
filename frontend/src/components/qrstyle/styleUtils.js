@@ -102,8 +102,25 @@ const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Entoure le QR code d'un cadre avec un texte (tout en SVG, pour pouvoir le télécharger)
+let svgCount = 0;
+
+// Donne des identifiants uniques à un SVG, pour que plusieurs QR codes cohabitent sur une page
+function uniqueIds(svg, prefix) {
+  let out = svg;
+  [...svg.matchAll(/\sid="([^"]+)"/g)].forEach(([, id]) => {
+    out = out
+      .split(`id="${id}"`).join(`id="${prefix}${id}"`)
+      .split(`url(#${id})`).join(`url(#${prefix}${id})`)
+      .split(`url('#${id}')`).join(`url('#${prefix}${id}')`)
+      .split(`url("#${id}")`).join(`url("#${prefix}${id}")`)
+      .split(`href="#${id}"`).join(`href="#${prefix}${id}"`);
+  });
+  return out;
+}
+
 export function composeSvg(qr, d, S = 300) {
-  const inner = qr.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+  const uid = `q${++svgCount}-`;
+  const inner = uniqueIds(qr.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, ""), uid);
   const ns = 'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"';
   if (d.frame === "none") {
     return `<svg ${ns} viewBox="0 0 ${S} ${S}" width="${S}" height="${S}">${inner}</svg>`;
@@ -113,11 +130,11 @@ export function composeSvg(qr, d, S = 300) {
   const text = esc(d.frame_text || "");
   const size = text.length > 12 ? 20 : text.length > 8 ? 24 : 28;
   const font = `font-family="Inter, Arial, sans-serif" font-weight="800" font-size="${size}" text-anchor="middle" letter-spacing="2"`;
-  const tc = lum(d.frame_color) > 0.5 ? "#0B172A" : "#FFFFFF";
+  const tc = contrast(d.frame_color, "#FFFFFF") >= contrast(d.frame_color, "#0B172A") ? "#FFFFFF" : "#0B172A";
   const label = (x, y, fill) => `<text x="${x}" y="${y}" fill="${fill}" ${font}>${text}</text>`;
   const plate = (x, y) =>
-    `<clipPath id="sq-clip"><rect x="${x}" y="${y}" width="${S}" height="${S}" rx="16"/></clipPath>` +
-    `<g clip-path="url(#sq-clip)"><g transform="translate(${x} ${y})">${inner}</g></g>`;
+    `<clipPath id="${uid}clip"><rect x="${x}" y="${y}" width="${S}" height="${S}" rx="16"/></clipPath>` +
+    `<g clip-path="url(#${uid}clip)"><g transform="translate(${x} ${y})">${inner}</g></g>`;
 
   const W = S + 2 * P;
   const H = S + 2 * P + L;

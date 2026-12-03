@@ -22,7 +22,7 @@ export default function Register() {
     try {
       const { data } = await api.post("/auth/register", form);
       saveSession(data);
-      navigate("/");
+      navigate("/dashboard");
     } catch (error) {
       const res = error.response;
       if (res?.status === 422) setErrors(res.data.errors || {});
@@ -35,6 +35,7 @@ export default function Register() {
   return (
     <div className="auth-page">
       <form className="auth-card" onSubmit={submit}>
+        <Link to="/" className="auth-back">← Retour à l’accueil</Link>
         <h1>Créer un compte</h1>
         <p className="auth-sub">Quelques secondes pour commencer.</p>
 
