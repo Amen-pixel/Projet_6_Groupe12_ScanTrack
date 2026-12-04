@@ -33,6 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Tableau de bord
     Route::get('/dashboard/stats', [DashboardController::class, 'getStats']);
+    Route::get('/dashboard/export-csv', [DashboardController::class, 'exportCsv']);
 
     // Historique et statistiques des scans
     Route::get('/scans', [ScanController::class, 'index']);
@@ -45,3 +46,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/qr/{id}', [QrManageController::class, 'show']);
     Route::patch('/qr/{id}', [QrManageController::class, 'update']);
 });
+
+    
