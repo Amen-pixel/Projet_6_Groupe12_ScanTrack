@@ -17,13 +17,14 @@
 .brand strong { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
 .brand strong::before {
   content: "";
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--sky), var(--violet));
-  box-shadow: 0 8px 18px rgba(56, 189, 248, 0.35);
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: url("/logo-icon.png") center / cover no-repeat;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
 }
-.brand small { padding-left: 44px; font-size: 11px; color: #94A3B8; }
+.brand small { padding-left: 56px; font-size: 11px; color: #94A3B8; }
 
 .sidebar nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .nav-link {
