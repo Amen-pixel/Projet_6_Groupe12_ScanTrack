@@ -16,7 +16,7 @@ html { scroll-behavior: smooth; }
 .lp-nav { position: sticky; top: 0; z-index: 20; background: rgba(11, 23, 42, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(148, 163, 184, 0.18); }
 .lp-nav .lp-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
 .lp-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-.lp-brand i { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, var(--sky), var(--violet)); box-shadow: 0 8px 18px rgba(56, 189, 248, 0.35); }
+.lp-brand i { width: 40px; height: 40px; border-radius: 12px; background: url("/logo-icon.png") center / cover no-repeat; box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35); }
 .lp-links { display: flex; gap: 26px; }
 .lp-links a { font-size: 14px; font-weight: 500; color: #CBD5E1; }
 .lp-links a:hover { color: #fff; }

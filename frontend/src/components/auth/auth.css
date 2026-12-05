@@ -14,12 +14,12 @@
 .auth-card h1::before {
   content: "";
   display: block;
-  width: 46px;
-  height: 46px;
+  width: 64px;
+  height: 64px;
   margin-bottom: 18px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, var(--sky), var(--violet));
-  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.4);
+  border-radius: 18px;
+  background: url("/logo-icon.png") center / cover no-repeat;
+  box-shadow: 0 10px 24px rgba(11, 23, 42, 0.35);
 }
 .auth-sub { margin: 0 0 22px; font-size: 14px; color: var(--muted); }
 .auth-card label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; font-size: 13px; font-weight: 600; color: var(--night); }
