@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff0080,20:ff8c00,40:ffe600,60:00e676,80:00b0ff,100:b620e0&height=260&section=header&text=ScanTrack&fontSize=80&fontColor=ffffff&animation=twinkling&desc=G%C3%A9n%C3%A9rez.%20Partagez.%20Suivez%20chaque%20scan.&descSize=24&descAlignY=68" alt="ScanTrack" width="100%">
-
 <img src="docs/logo-full.png" alt="Logo ScanTrack" width="500">
 
 
