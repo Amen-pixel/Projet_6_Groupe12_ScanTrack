@@ -341,7 +341,7 @@ La liste des contributeurs est visible dans l'onglet **Insights → Contributors
 | 29 nov. | Connexion, mise en page et création de QR codes | Fait |
 | 1 déc. | Moteur de scan, gestion des QR codes, API des scans | Fait |
 | 2-3 déc. | Types de QR, personnalisation, tableau de bord, profil, page d'accueil, recherche | Fait |
-| 4-13 déc. | Finitions : logo, documentation, captures d'écran, vérification de l'installation | En cours |
+| 4-13 déc. | Finitions : logo, documentation, captures d'écran, vérification de l'installation | Fait |
 | 14 déc. | Remise du projet | À venir |
 
 ## Crédits
