@@ -2,7 +2,6 @@
 
 <img src="docs/logo-full.png" alt="Logo ScanTrack" width="500">
 
-
 **Générez. Partagez. Suivez chaque scan.**
 
 Plateforme web de génération, de personnalisation et de suivi de codes QR dynamiques :
@@ -21,15 +20,70 @@ limite de scans, destination modifiable, historique et statistiques en temps ré
 
 <sub>👆 Scannez-moi pour ouvrir le dépôt</sub>
 
-</div>
+<br>
 
-<!-- Ajouter ici des captures d'écran, par exemple : ![Tableau de bord](docs/dashboard.png) -->
+[Présentation](#présentation) ·
+[Captures d'écran](#captures-décran) ·
+[Cas d'utilisation](#diagramme-de-cas-dutilisation) ·
+[Fonctionnalités](#fonctionnalités) ·
+[Installation](#installation) ·
+[API](#api)
+
+</div>
 
 ## Présentation
 
-ScanTrack est le **Projet 6** de la liste des projets web IFRI 2026, réalisé par le **Groupe 12** (10 étudiants en Génie Logiciel, IFRI, Université d'Abomey-Calavi). Remise : **vendredi 4 décembre 2026**.
+ScanTrack est le **Projet 6** de la liste des projets web IFRI 2026, réalisé par le **Groupe 12** (10 étudiants en Génie Logiciel, IFRI, Université d'Abomey-Calavi). Remise : **lundi 14 décembre 2026**.
 
 Contrairement à un générateur de QR classique, ScanTrack produit des codes **dynamiques** : le QR code ne contient pas l'adresse finale, mais un lien court vers la plateforme. C'est ce qui permet de **compter les scans, de les limiter et de les analyser**, et de modifier la destination ou la limite sans réimprimer le QR.
+
+## Captures d'écran
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/capture-01-accueil.png" alt="Page d'accueil de ScanTrack" width="100%"><br>
+      <sub><b>Page d'accueil</b> : présentation de la plateforme</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/capture-02-tableau-de-bord.png" alt="Tableau de bord" width="100%"><br>
+      <sub><b>Tableau de bord</b> : indicateurs, courbe des scans et carte</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/capture-03-creation.png" alt="Création d'un QR code avec aperçu en direct" width="100%"><br>
+      <sub><b>Création</b> : cadre, formes, couleurs, logo et aperçu en direct</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/capture-04-detail-qr.png" alt="Détail et modification d'un QR code" width="100%"><br>
+      <sub><b>Détail d'un QR code</b> : modification, limite et scans</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/capture-05-historique.png" alt="Historique des scans avec filtres" width="100%"><br>
+      <sub><b>Historique</b> : IP, pays, ville, appareil et filtres</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/capture-06-statistiques.png" alt="Statistiques des scans" width="100%"><br>
+      <sub><b>Statistiques</b> : scans par jour, par pays et classement</sub>
+    </td>
+  </tr>
+</table>
+
+## Diagramme de cas d'utilisation
+
+<p align="center">
+  <img src="docs/diagramme-cas-utilisation.png" alt="Diagramme de cas d'utilisation de ScanTrack" width="100%">
+</p>
+
+| Acteur | Rôle |
+|---|---|
+| **Visiteur** | Découvre l'application, crée un compte ou se connecte. |
+| **Utilisateur** (connecté) | Crée, personnalise, modifie et télécharge ses QR codes, puis suit leurs scans (tableau de bord, historique, statistiques) et gère son profil. |
+| **Personne qui scanne** | Scanne un QR code avec son téléphone : le système vérifie l'état et la limite, enregistre le scan, puis la redirige ou affiche une page d'erreur. |
+| **Service de géolocalisation** | Acteur externe (ip-api.com) : fournit le pays et la ville déduits de l'adresse IP du scan. |
 
 ## Fonctionnalités
 
@@ -142,6 +196,7 @@ ScanTrack/
 │   ├── app/Services/           géolocalisation
 │   ├── database/               migrations, jeu de faux scans
 │   └── routes/                 api.php (API), web.php (redirection /r/{code})
+├── docs/                       logo, captures d'écran, diagramme de cas d'utilisation
 └── frontend/                   Interface React (Vite)
     └── src/
         ├── api/                client Axios (jeton inclus), session
@@ -152,6 +207,36 @@ ScanTrack/
 ```
 
 ## Modèle de données
+
+```mermaid
+erDiagram
+    USERS ||--o{ QR_CODES : "possède"
+    QR_CODES ||--o{ SCANS : "reçoit"
+    USERS {
+        bigint id PK
+        string name
+        string username UK
+        string email UK
+    }
+    QR_CODES {
+        bigint id PK
+        bigint user_id FK
+        string name
+        string type
+        string short_code UK
+        int max_scans "vide = illimité"
+        int scan_count
+        boolean is_active
+    }
+    SCANS {
+        bigint id PK
+        bigint qr_code_id FK
+        string ip_address
+        string country
+        string city
+        datetime scanned_at
+    }
+```
 
 **`users`** : `name`, `username` (unique), `email` (unique), `password` (haché)
 
@@ -256,7 +341,8 @@ La liste des contributeurs est visible dans l'onglet **Insights → Contributors
 | 29 nov. | Connexion, mise en page et création de QR codes | Fait |
 | 1 déc. | Moteur de scan, gestion des QR codes, API des scans | Fait |
 | 2-3 déc. | Types de QR, personnalisation, tableau de bord, profil, page d'accueil, recherche | Fait |
-| 4 déc. | Remise du projet | À venir |
+| 4-13 déc. | Finitions : logo, documentation, captures d'écran, vérification de l'installation | En cours |
+| 14 déc. | Remise du projet | À venir |
 
 ## Crédits
 
