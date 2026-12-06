@@ -75,8 +75,7 @@ Contrairement à un générateur de QR classique, ScanTrack produit des codes **
 ## Diagramme de cas d'utilisation
 
 <p align="center">
-  <img src="docs/Diagramme UML ScanTrack coloré.png
-" alt="Diagramme de cas d'utilisation de ScanTrack" width="100%">
+  <img src="docs/Diagramme UML ScanTrack coloré.png" alt="Diagramme de cas d'utilisation de ScanTrack" width="100%">
 </p>
 
 | Acteur | Rôle |
