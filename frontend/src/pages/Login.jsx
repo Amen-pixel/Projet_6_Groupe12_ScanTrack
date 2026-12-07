@@ -20,9 +20,10 @@ export default function Login() {
       localStorage.setItem('user', JSON.stringify(res.data.user))
       navigate('/dashboard')
     } catch (err) {
-      setError(err.response?.status === 401
-        ? 'Email ou mot de passe incorrect.'
-        : "Une erreur est survenue. Réessaie.")
+      const status = err.response?.status
+      if (status === 401) setError('Email ou mot de passe incorrect.')
+      else if (status === 429) setError('Trop de tentatives. Réessaie dans une minute.')
+      else setError('Une erreur est survenue. Réessaie.')
     } finally {
       setLoading(false)
     }
