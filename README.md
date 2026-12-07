@@ -1,20 +1,26 @@
 <div align="center">
 
-# ScanTrack
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff0080,20:ff8c00,40:ffe600,60:00e676,80:00b0ff,100:b620e0&height=260&section=header&text=ScanTrack&fontSize=80&fontColor=ffffff&animation=twinkling&desc=G%C3%A9n%C3%A9rez.%20Partagez.%20Suivez%20chaque%20scan.&descSize=24&descAlignY=68" alt="ScanTrack" width="100%">
 
 **Générez. Partagez. Suivez chaque scan.**
 
 Plateforme web de génération et de gestion de codes QR dynamiques,
 avec limite de scans et historique détaillé.
 
-![Laravel](https://img.shields.io/badge/Laravel-API-FF2D20?logo=laravel&logoColor=white)
-![React](https://img.shields.io/badge/React-Vite-149ECA?logo=react&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?logo=php&logoColor=white)
-![Statut](https://img.shields.io/badge/statut-en%20développement-orange)
+<br>
+
+<img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" height="100" alt="Laravel 13">
+<img src="https://img.shields.io/badge/React-Vite-149ECA?style=for-the-badge&logo=react&logoColor=white" height="100" alt="React Vite">
+<img src="https://img.shields.io/badge/PHP-8.4+-777BB4?style=for-the-badge&logo=php&logoColor=white" height="100" alt="PHP 8.4+">
+<img src="https://img.shields.io/badge/statut-en%20d%C3%A9veloppement-orange?style=for-the-badge" height="100" alt="Statut en développement">
+
+<br><br>
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://github.com/Amen-pixel/Projet_6_Groupe12_ScanTrack&color=0b1220&bgcolor=ffffff&margin=10" alt="QR code vers le dépôt ScanTrack" width="220">
+
+<sub>👆 Scannez-moi pour ouvrir le dépôt</sub>
 
 </div>
-
-<!-- Ajouter ici une capture d'écran du tableau de bord : ![Tableau de bord](docs/dashboard.png) -->
 
 ## Présentation
 
@@ -33,7 +39,7 @@ Contrairement à un générateur de QR classique, ScanTrack produit des codes **
 | Redirection `/r/{code}` avec limite de scans (modifiable, ou illimitée) | À faire |
 | Historique des scans : date, adresse IP, pays, ville | À faire |
 | Filtres par période et par zone géographique | À faire |
-| Tableau de bord : statistiques, courbe d'évolution, carte des scans | À faire |
+| Tableau de bord : statistiques, courbe d'évolution, carte des scans | En cours |
 | Exports CSV et PDF | À faire |
 
 ## Comment fonctionne un scan
@@ -55,10 +61,10 @@ L'incrément du compteur est conditionnel (`scan_count < max_scans`) pour que de
 
 | Couche | Technologies |
 |---|---|
-| Backend (API) | PHP 8.2+, Laravel, Laravel Sanctum |
+| Backend (API) | PHP 8.4+, Laravel 13, Laravel Sanctum |
 | Frontend | React (Vite), React Router, Axios, JavaScript |
 | Base de données | SQLite en développement |
-| Graphiques et carte (prévu) | Recharts, Leaflet, OpenStreetMap |
+| Graphiques et carte | Recharts, Leaflet, OpenStreetMap |
 | QR codes personnalisés (prévu) | qr-code-styling |
 | Géolocalisation par IP (prévu) | GeoLite2 |
 
@@ -73,6 +79,7 @@ ScanTrack/
 └── frontend/            Interface React (Vite)
     └── src/
         ├── api/         client Axios (jeton d'authentification inclus)
+        ├── components/  composants réutilisables
         ├── layouts/     mise en page (menu latéral)
         └── pages/       une page par écran
 ```
@@ -85,8 +92,12 @@ ScanTrack/
 
 ## Installation
 
-**Prérequis :** Git, PHP 8.2+, Composer, Node.js 18+.
-Sous Windows, [Laragon](https://laragon.org) installe PHP et Composer en une fois. Un GitHub Codespace fonctionne aussi sans rien installer.
+**Prérequis :**
+- Git
+- **PHP 8.4.1 ou plus récent** (vérifier avec `php -v`) et Composer. Les dépendances Symfony 8 du projet exigent PHP 8.4.1 au minimum.
+- **Node.js 22 ou plus récent** (vérifier avec `node -v`)
+
+Sous Windows, [Laragon](https://laragon.org) installe PHP et Composer en une fois : vérifier que la version de PHP est 8.4 ou plus récente. Un GitHub Codespace fonctionne aussi sans rien installer.
 
 ```bash
 git clone https://github.com/Amen-pixel/Projet_6_Groupe12_ScanTrack.git
@@ -132,11 +143,12 @@ La liste des contributeurs est visible dans l'onglet **Insights → Contributors
 
 ## Contribuer
 
-1. Créer une branche par personne et par fonctionnalité, sous la forme `feature/<fonction>-back` ou `feature/<fonction>-front` (exemples : `feature/auth-back`, `feature/qr-creation-front`, `feature/stats-back`).
+1. Une branche par personne et par fonctionnalité, sous la forme `feature/<fonction>-back` ou `feature/<fonction>-front` (exemples : `feature/auth-back`, `feature/qr-creation-front`, `feature/stats-back`).
 2. Ne jamais pousser directement sur `main` : ouvrir une **Pull Request**, relue par un autre membre avant fusion.
-3. Côté front, chacun ne modifie que ses propres fichiers dans `src/pages/`, sans toucher à `App.jsx` ni à `package.json`.
-4. Ne jamais modifier une migration déjà poussée : en créer une nouvelle.
-5. Ne jamais versionner le fichier `.env` (seul `.env.example` l'est).
+3. Côté front, chacun ne modifie que ses propres fichiers dans `src/pages/` et ses composants, sans toucher à `App.jsx` ni à `package.json`.
+4. Le CSS de Vite est global : préfixer ses classes avec le nom de sa page (par exemple `.history-table`) ou utiliser des fichiers `NomDePage.module.css`.
+5. Ne jamais modifier une migration déjà poussée : en créer une nouvelle.
+6. Ne jamais versionner le fichier `.env` (seul `.env.example` l'est).
 
 ## Jalons
 
