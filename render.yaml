@@ -6,7 +6,6 @@ services:
   - type: web
     runtime: docker
     name: scantrack-api
-    branch: deploy/render
     region: frankfurt
     plan: free
     rootDir: backend
@@ -42,7 +41,6 @@ services:
   - type: web
     runtime: docker
     name: scantrack-web
-    branch: deploy/render
     region: frankfurt
     plan: free
     rootDir: frontend
