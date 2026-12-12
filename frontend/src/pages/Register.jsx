@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/client";
 import { saveSession } from "../api/auth";
+import PasswordInput from "../components/PasswordInput";
 import "../components/auth/auth.css";
 
 export default function Register() {
@@ -53,13 +54,13 @@ export default function Register() {
 
         <label>
           Mot de passe (8 caractères minimum)
-          <input type="password" value={form.password} onChange={set("password")} />
+          <PasswordInput value={form.password} onChange={set("password")} autoComplete="new-password" />
           {err("password") && <span className="auth-error">{err("password")}</span>}
         </label>
 
         <label>
           Confirmer le mot de passe
-          <input type="password" value={form.password_confirmation} onChange={set("password_confirmation")} />
+          <PasswordInput value={form.password_confirmation} onChange={set("password_confirmation")} autoComplete="new-password" />
         </label>
 
         {message && <p className="auth-error">{message}</p>}

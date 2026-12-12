@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/client";
 import { clearSession } from "../api/auth";
+import PasswordInput from "../components/PasswordInput";
 import "../components/profile/profile.css";
 
 const fmtDate = (iso) =>
@@ -153,17 +154,17 @@ export default function Profile() {
         <div className="profile-grid">
           <label className="profile-wide">
             Mot de passe actuel
-            <input type="password" value={pwd.current_password} onChange={field(pwd, setPwd, "current_password")} />
+            <PasswordInput value={pwd.current_password} onChange={field(pwd, setPwd, "current_password")} autoComplete="current-password" />
             {firstError(pwdErrors, "current_password")}
           </label>
           <label>
             Nouveau mot de passe (8 caractères minimum)
-            <input type="password" value={pwd.password} onChange={field(pwd, setPwd, "password")} />
+            <PasswordInput value={pwd.password} onChange={field(pwd, setPwd, "password")} autoComplete="new-password" />
             {firstError(pwdErrors, "password")}
           </label>
           <label>
             Confirmer le nouveau mot de passe
-            <input type="password" value={pwd.password_confirmation} onChange={field(pwd, setPwd, "password_confirmation")} />
+            <PasswordInput value={pwd.password_confirmation} onChange={field(pwd, setPwd, "password_confirmation")} autoComplete="new-password" />
           </label>
         </div>
         <div className="profile-actions">

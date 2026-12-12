@@ -225,11 +225,18 @@ a { color: var(--link); }
 [data-theme="dark"] .sb-panel,
 [data-theme="dark"] .period-switch,
 [data-theme="dark"] .se-tile,
-[data-theme="dark"] .se-logo img {
-  background: var(--bg-card);
-  color: var(--text-main);
-  border-color: var(--border);
-}
 [data-theme="dark"] .qr-table td, [data-theme="dark"] .hist-table td { border-bottom-color: var(--border); }
 [data-theme="dark"] input::placeholder { color: var(--text-secondary); }
 [data-theme="dark"] .hist-error { background: var(--danger-bg); color: var(--danger-text); }
+
+/* Champ mot de passe avec œil afficher/masquer */
+.pwd-wrap { position: relative; display: block; }
+.pwd-wrap input { width: 100%; padding-right: 46px; }
+.pwd-toggle {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 36px; height: 36px;
+  border: 0; border-radius: 10px; background: transparent;
+  color: var(--text-secondary); cursor: pointer; padding: 0;
+}
+.pwd-toggle:hover { background: var(--primary-soft); color: var(--primary); }
+.pwd-toggle svg { width: 20px; height: 20px; }

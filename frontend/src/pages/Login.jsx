@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/client";
 import { saveSession } from "../api/auth";
+import PasswordInput from "../components/PasswordInput";
 import "../components/auth/auth.css";
 
 export default function Login() {
@@ -47,7 +48,7 @@ export default function Login() {
 
         <label>
           Mot de passe
-          <input type="password" value={form.password} onChange={set("password")} />
+          <PasswordInput value={form.password} onChange={set("password")} autoComplete="current-password" />
           {errors.password && <span className="auth-error">{errors.password[0]}</span>}
         </label>
 

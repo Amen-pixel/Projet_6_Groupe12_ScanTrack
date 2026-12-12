@@ -27,6 +27,16 @@ function Tile({ active, label, onClick, children }) {
   );
 }
 
+function UploadIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="17 8 12 3 7 8" />
+      <line x1="12" x2="12" y1="3" y2="15" />
+    </svg>
+  );
+}
+
 export default function StyleEditor({ design: d, onChange }) {
   const [logoError, setLogoError] = useState("");
   const set = (patch) => onChange({ ...d, ...patch });
@@ -39,9 +49,9 @@ export default function StyleEditor({ design: d, onChange }) {
   };
   const lowContrast = contrast(d.fg, d.bg) < 3 || lum(d.fg) > lum(d.bg);
 
-  const pickLogo = async (e) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
+  const [dragOver, setDragOver] = useState(false);
+
+  const handleLogoFile = async (file) => {
     if (!file) return;
     setLogoError("");
     try {
@@ -49,6 +59,12 @@ export default function StyleEditor({ design: d, onChange }) {
     } catch {
       setLogoError("Image illisible. Essaie un fichier PNG, JPG ou SVG.");
     }
+  };
+
+  const pickLogo = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    await handleLogoFile(file);
   };
 
   return (
@@ -150,8 +166,20 @@ export default function StyleEditor({ design: d, onChange }) {
       <section>
         <h4>Logo au centre</h4>
         <div className="se-logo">
-          {d.logo && <img src={d.logo} alt="Logo choisi" />}
-          <input type="file" accept="image/*" onChange={pickLogo} />
+          {d.logo && <img src={d.logo} alt="Logo choisi" className="se-logo-preview" />}
+          <label
+            className={`se-dropzone ${dragOver ? "drag-over" : ""}`}
+            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(e) => { e.preventDefault(); setDragOver(false); void handleLogoFile(e.dataTransfer.files?.[0]); }}
+          >
+            <input type="file" accept="image/*" className="se-file-input" onChange={pickLogo} />
+            <span className="se-dropzone-icon"><UploadIcon /></span>
+            <span className="se-dropzone-text">
+              <strong>{d.logo ? "Changer le logo" : "Ajouter un logo au centre"}</strong>
+              <small>Glissez une image ici ou cliquez — PNG, JPG ou SVG</small>
+            </span>
+          </label>
           {d.logo && (
             <button type="button" className="btn-outline" onClick={() => set({ logo: "" })}>
               Retirer le logo
