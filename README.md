@@ -49,33 +49,45 @@ L'interface adopte un design system moderne (bleu azur `#2563EB` + orange corail
 
 <table>
   <tr>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <img src="docs/capture-01-accueil.png" alt="Page d'accueil de ScanTrack" width="100%"><br>
       <sub><b>Page d'accueil</b> : présentation animée, avec la carte QR qui se retourne au clic</sub>
     </td>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <img src="docs/capture-02-tableau-de-bord.png" alt="Tableau de bord" width="100%"><br>
       <sub><b>Tableau de bord</b> : indicateurs, courbe des scans et carte</sub>
     </td>
+    <td width="33%" align="center">
+      <img src="docs/capture-03-creation.png" alt="Création d'un QR code avec aperçu en direct" width="100%"><br>
+      <sub><b>Création</b> : formes, marqueurs, couleurs et aperçu en direct</sub>
+    </td>
   </tr>
   <tr>
-    <td width="50%" align="center">
-      <img src="docs/capture-03-creation.png" alt="Création d'un QR code avec zone de dépôt du logo" width="100%"><br>
-      <sub><b>Création</b> : cadre, formes, couleurs, <b>logo au centre par glisser-déposer</b> et aperçu en direct</sub>
-    </td>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <img src="docs/capture-04-detail-qr.png" alt="Détail et modification d'un QR code" width="100%"><br>
       <sub><b>Détail d'un QR code</b> : modification, limite et scans</sub>
     </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <img src="docs/capture-05-historique.png" alt="Historique des scans avec filtres" width="100%"><br>
       <sub><b>Historique</b> : IP, pays, ville, appareil et filtres</sub>
     </td>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <img src="docs/capture-06-statistiques.png" alt="Statistiques des scans" width="100%"><br>
       <sub><b>Statistiques</b> : scans par jour, par pays et classement</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
+      <img src="docs/capture-09-logo.png" alt="Logo au centre du QR code : zone de dépôt par glisser-déposer" width="100%"><br>
+      <sub><b>Logo au centre</b> : zone de dépôt par glisser-déposer avec aperçu</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="docs/capture-08-mes-qr.png" alt="Liste de mes QR codes avec limite de scans" width="100%"><br>
+      <sub><b>Mes QR codes</b> : limite de scans, activation et accès rapide aux scans</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="docs/capture-07-profil.png" alt="Profil utilisateur ScanTrack" width="100%"><br>
+      <sub><b>Mon profil</b> : informations personnelles et chiffres clés</sub>
     </td>
   </tr>
 </table>
