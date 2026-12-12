@@ -80,32 +80,6 @@ L'interface adopte un design system moderne (bleu azur `#2563EB` + orange corail
   </tr>
 </table>
 
-### Thème clair et thème sombre
-
-L'application bascule entre les deux thèmes via le bouton ☀/☾ (barre latérale et page d'accueil), avec mémorisation du choix et respect de la préférence du système par défaut :
-
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="docs/theme/dashboard-light.png" alt="Tableau de bord ScanTrack en mode clair" width="100%"><br>
-      <sub><b>Tableau de bord — mode clair</b> (fond perle, cartes blanches, azur)</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/theme/dashboard-dark.png" alt="Tableau de bord ScanTrack en mode sombre" width="100%"><br>
-      <sub><b>Tableau de bord — mode sombre</b> (fond ardoise nuit, cartes sombres, ciel lumineux)</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="docs/theme/landing-light.png" alt="Page d'accueil ScanTrack en mode clair" width="100%"><br>
-      <sub><b>Accueil — mode clair</b></sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/theme/landing-dark.png" alt="Page d'accueil ScanTrack en mode sombre" width="100%"><br>
-      <sub><b>Accueil — mode sombre</b></sub>
-    </td>
-  </tr>
-</table>
 
 ## Diagramme de cas d'utilisation
 
