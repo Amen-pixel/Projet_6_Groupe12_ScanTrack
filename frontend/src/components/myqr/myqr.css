@@ -9,7 +9,7 @@
 .myqr-actions label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .myqr-actions input { width: 120px; }
 .myqr-actions a { padding: 9px 4px; font-size: 14px; font-weight: 600; }
-.myqr-empty { padding: 32px; text-align: center; background: #fff; border: 1px dashed var(--border); border-radius: var(--radius); }
+.myqr-empty { padding: 32px; text-align: center; background: var(--bg-card); border: 1px dashed var(--border); border-radius: var(--radius); }
 
 .qrd-page { max-width: 980px; }
 .qrd-back { display: inline-block; margin: 14px 0 4px; font-size: 14px; font-weight: 600; }
@@ -22,5 +22,5 @@
 .qrd-page { max-width: 1100px; }
 .qrd-grid { grid-template-columns: 340px 1fr; }
 .qrd-sticky { position: sticky; top: 90px; }
-.qrd-form label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; font-size: 13px; font-weight: 600; color: var(--night); }
+.qrd-form label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; font-size: 13px; font-weight: 600; color: var(--text-main); }
 .qrd-ok { color: #047857; font-size: 13px; font-weight: 600; }

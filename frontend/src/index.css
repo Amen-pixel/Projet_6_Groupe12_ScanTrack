@@ -45,7 +45,7 @@
   --text-secondary: #94A3B8;
   --ink: var(--text-main);
   --muted: var(--text-secondary);
-  --night: #F8FAFC;
+  /* --night reste fixe (#0F172A, défini en :root) : il ne sert qu'en fonds sombres */
   --primary: #38BDF8;
   --primary-hover: #7DD3FC;
   --primary-soft: rgba(56, 189, 248, 0.15);
@@ -72,7 +72,7 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { color: var(--night); letter-spacing: -0.02em; line-height: 1.2; }
+h1, h2, h3 { color: var(--text-main); letter-spacing: -0.02em; line-height: 1.2; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 3px solid rgba(56, 189, 248, 0.6); outline-offset: 2px; }
@@ -82,7 +82,7 @@ input, select, button { font: inherit; }
 input, select {
   padding: 10px 12px;
   color: var(--ink);
-  background: #fff;
+  background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -103,7 +103,7 @@ input::placeholder { color: #94A3B8; }
   border: 0;
   border-radius: var(--radius-sm);
   background: var(--gradient);
-  color: var(--night);
+  color: var(--text-main);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -127,8 +127,8 @@ input::placeholder { color: #94A3B8; }
   padding: 9px 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: #fff;
-  color: var(--night);
+  background: var(--bg-card);
+  color: var(--text-main);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -137,7 +137,7 @@ input::placeholder { color: #94A3B8; }
 }
 .btn-outline:hover, .myqr-actions button:hover:not(:disabled), .hist-filters button:hover { border-color: var(--sky); background: #F0F9FF; }
 .myqr-actions button:disabled { color: #94A3B8; cursor: not-allowed; }
-.auth-btn-outline { color: var(--danger); border-color: #FECACA; background: #fff; }
+.auth-btn-outline { color: var(--danger); border-color: #FECACA; background: var(--bg-card); }
 .auth-btn-outline:hover { background: #FEF2F2; border-color: #FCA5A5; filter: none; transform: none; }
 
 /* Messages */
@@ -148,7 +148,7 @@ input::placeholder { color: #94A3B8; }
 
 /* Cartes */
 .card, .hist-chart, .create-result, .myqr-card {
-  background: #fff;
+  background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);

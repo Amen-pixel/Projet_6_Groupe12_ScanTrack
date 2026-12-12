@@ -3,7 +3,7 @@
 .small { font-size: 12px; }
 .dash-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin: 16px 0 24px; }
 
-.period-switch { display: flex; padding: 4px; background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+.period-switch { display: flex; padding: 4px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
 .period-switch button { padding: 8px 18px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
 .period-switch button.active { background: var(--night); color: #fff; }
 
@@ -15,7 +15,7 @@
   flex-direction: column;
   gap: 6px;
   padding: 22px 20px 18px;
-  background: #fff;
+  background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -25,7 +25,7 @@
 .stat-card:nth-child(3)::after { background: linear-gradient(90deg, var(--accent-chart), var(--primary)); }
 .stat-card:nth-child(4)::after { background: linear-gradient(90deg, var(--warning), #FBBF24); }
 .stat-label { font-size: 13px; font-weight: 500; color: var(--muted); }
-.stat-value { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--night); }
+.stat-value { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--text-main); }
 .stat-change { min-height: 18px; font-size: 12px; font-weight: 500; color: var(--muted); }
 
 .dash-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-top: 16px; }
