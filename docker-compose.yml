@@ -1,0 +1,28 @@
+# ScanTrack en local : docker compose up --build
+# Frontend (preview + proxy) sur http://localhost:3000, API sur http://localhost:8000
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/html/database/database.sqlite
+      FRONTEND_URL: http://localhost:3000
+    ports:
+      - "8000:8000"
+    volumes:
+      - scantrack_data:/var/www/html/database
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    command: ["sh", "-c", "npm run dev -- --host 0.0.0.0 --port 3000"]
+
+volumes:
+  scantrack_data:

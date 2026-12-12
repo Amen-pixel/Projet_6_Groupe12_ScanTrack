@@ -22,7 +22,7 @@
 }
 .stat-card::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gradient); }
 .stat-card:nth-child(2)::after { background: linear-gradient(90deg, var(--success), #34D399); }
-.stat-card:nth-child(3)::after { background: linear-gradient(90deg, var(--violet), #A78BFA); }
+.stat-card:nth-child(3)::after { background: linear-gradient(90deg, var(--accent-chart), var(--primary)); }
 .stat-card:nth-child(4)::after { background: linear-gradient(90deg, var(--warning), #FBBF24); }
 .stat-label { font-size: 13px; font-weight: 500; color: var(--muted); }
 .stat-value { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--night); }
@@ -52,3 +52,6 @@
   .geo { flex-direction: column; }
   .geo-list { width: auto; }
 }
+
+/* Mode sombre : cartes statistiques sur fond ardoise */
+[data-theme="dark"] .stat-card { background: var(--bg-card); border-color: var(--border); }

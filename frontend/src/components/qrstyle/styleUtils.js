@@ -8,7 +8,7 @@ export const DEFAULT_DESIGN = {
   corner_dot: "square",
   corner_color: "",
   gradient: false,
-  gradient_color: "#8B5CF6",
+  gradient_color: "#F97316",
   frame: "none",
   frame_text: "SCAN ME",
   frame_color: "#0B172A",

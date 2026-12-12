@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import './AppLayout.css'
 import SearchBox from '../components/search/SearchBox'
+import { ThemeToggle } from '../theme'
 
 const links = [
   ['/dashboard', 'Tableau de bord'],
@@ -47,9 +48,12 @@ export default function AppLayout() {
       <div className="content">
         <header className="topbar">
           <SearchBox />
-          <div className="user">
-            <span className="avatar">{initials}</span>
-            <span>Bonjour, {name}</span>
+          <div className="topbar-actions">
+            <ThemeToggle className="theme-toggle-btn" />
+            <div className="user">
+              <span className="avatar">{initials}</span>
+              <span>Bonjour, {name}</span>
+            </div>
           </div>
         </header>
 

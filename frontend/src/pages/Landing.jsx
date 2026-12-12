@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ThemeToggle } from "../theme";
 import StyledQr from "../components/qrstyle/StyledQr";
 import { DEFAULT_DESIGN } from "../components/qrstyle/styleUtils";
 import "./landing.css";
@@ -7,24 +8,24 @@ const DEMO_LINK = window.location.origin;
 const D = (patch) => ({ ...DEFAULT_DESIGN, ...patch });
 
 const HERO_DESIGN = D({
-  fg: "#0B172A", gradient: true, gradient_color: "#8B5CF6", dots: "rounded",
+  fg: "#0B172A", gradient: true, gradient_color: "#F97316", dots: "rounded",
   corner_square: "extra-rounded", corner_dot: "dot", frame: "filled-bottom", frame_text: "SCAN ME", frame_color: "#0B172A",
 });
 
 const SHOWCASE = [
   { title: "Classique", text: "Sobre et lisible partout", design: D({ fg: "#0B172A", dots: "rounded", corner_square: "extra-rounded", corner_dot: "dot" }) },
-  { title: "Océan", text: "Dégradé bleu et violet", design: D({ fg: "#0EA5E9", gradient: true, gradient_color: "#8B5CF6", dots: "dots", corner_square: "dot", corner_dot: "dot", frame: "filled-bottom", frame_text: "SCAN ME", frame_color: "#0B172A" }) },
+  { title: "Océan", text: "Dégradé bleu et orange", design: D({ fg: "#0EA5E9", gradient: true, gradient_color: "#F97316", dots: "dots", corner_square: "dot", corner_dot: "dot", frame: "filled-bottom", frame_text: "SCAN ME", frame_color: "#0B172A" }) },
   { title: "Menthe", text: "Cadre contour, texte libre", design: D({ fg: "#047857", dots: "classy-rounded", corner_square: "extra-rounded", frame: "outline", frame_text: "NOTRE MENU", frame_color: "#10B981" }) },
   { title: "Solaire", text: "Cadre plein, couleurs chaudes", design: D({ fg: "#B45309", gradient: true, gradient_color: "#F59E0B", dots: "extra-rounded", corner_dot: "dot", frame: "filled-top", frame_text: "PROMO", frame_color: "#F59E0B" }) },
 ];
 
 const FEATURES = [
   { icon: "refresh", color: ["#38BDF8", "#0EA5E9"], title: "QR codes dynamiques", text: "Changez la destination d’un QR code déjà imprimé, sans rien réimprimer. Le même code, toujours à jour." },
-  { icon: "shield", color: ["#8B5CF6", "#6D28D9"], title: "Limite de scans", text: "Fixez un nombre maximum de scans, modifiable à tout moment, ou laissez-le illimité. Activez ou désactivez un QR code en un clic." },
+  { icon: "shield", color: ["#2563EB", "#38BDF8"], title: "Limite de scans", text: "Fixez un nombre maximum de scans, modifiable à tout moment, ou laissez-le illimité. Activez ou désactivez un QR code en un clic." },
   { icon: "chart", color: ["#06B6D4", "#0E7490"], title: "Statistiques en temps réel", text: "Scans par jour, QR codes les plus scannés, chiffres du mois : tout se lit d’un coup d’œil sur votre tableau de bord." },
   { icon: "pin", color: ["#10B981", "#047857"], title: "D’où viennent vos scans", text: "Pays et ville de chaque scan, avec une carte et des filtres. La localisation est approximative, déduite de l’adresse IP." },
   { icon: "clock", color: ["#F59E0B", "#B45309"], title: "Historique détaillé", text: "Date, heure, adresse IP, pays, ville et appareil de chaque scan, filtrables par période et par zone." },
-  { icon: "grid", color: ["#38BDF8", "#8B5CF6"], title: "Six types de QR codes", text: "Lien, texte, e-mail, SMS, WiFi et carte de contact : un seul outil pour tous vos usages." },
+  { icon: "grid", color: ["#38BDF8", "#F97316"], title: "Six types de QR codes", text: "Lien, texte, e-mail, SMS, WiFi et carte de contact : un seul outil pour tous vos usages." },
 ];
 
 const STEPS = [
@@ -35,7 +36,7 @@ const STEPS = [
 
 const USES = [
   { color: "#38BDF8", title: "Restaurants et cafés", text: "Un QR code sur chaque table pour le menu. Changez la carte du jour sans réimprimer." },
-  { color: "#8B5CF6", title: "Commerces", text: "Promotions à durée limitée : fixez un nombre de scans et désactivez l’offre quand elle se termine." },
+  { color: "#F97316", title: "Commerces", text: "Promotions à durée limitée : fixez un nombre de scans et désactivez l’offre quand elle se termine." },
   { color: "#10B981", title: "Événements", text: "Programme, informations, WiFi des invités. Suivez l’affluence scan après scan." },
   { color: "#F59E0B", title: "Professionnels", text: "Une carte de contact que vos clients ajoutent à leur téléphone en un seul scan." },
 ];
@@ -83,6 +84,7 @@ export default function Landing() {
             <a href="#faq">Questions</a>
           </nav>
           <div className="lp-actions">
+            <ThemeToggle className="lp-btn lp-btn-ghost lp-btn-sm" />
             {loggedIn ? (
               <Link to="/dashboard" className="lp-btn lp-btn-primary lp-btn-sm">Mon tableau de bord</Link>
             ) : (

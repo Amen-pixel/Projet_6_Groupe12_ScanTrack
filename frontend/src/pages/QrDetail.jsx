@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import api from "../api/client";
+import { scanBaseUrl } from "../api/baseUrl";
 import QrCard from "../components/myqr/QrCard";
 import StyledQr from "../components/qrstyle/StyledQr";
 import StyleEditor from "../components/qrstyle/StyleEditor";
@@ -9,7 +10,7 @@ import { designFromQr, designToPayload } from "../components/qrstyle/styleUtils"
 import "../components/myqr/myqr.css";
 
 // Adresse publique du serveur qui traite les scans (route /r/{code})
-const SCAN_BASE = import.meta.env.VITE_SCAN_BASE_URL || "http://127.0.0.1:8000";
+const SCAN_BASE = scanBaseUrl();
 
 const fmtDate = (iso) =>
   new Date(iso).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -135,11 +136,11 @@ export default function QrDetail() {
         ) : (
           <ResponsiveContainer width="100%" height={200}>
             <AreaChart data={byDay}>
-              <CartesianGrid stroke="#EEF2F7" vertical={false} />
+              <CartesianGrid stroke="var(--border)" vertical={false} />
               <XAxis dataKey="day" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis allowDecimals={false} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
               <Tooltip />
-              <Area type="monotone" dataKey="scans" stroke="#06B6D4" strokeWidth={2} fill="#38BDF8" fillOpacity={0.2} />
+              <Area type="monotone" dataKey="scans" stroke="#F97316" strokeWidth={2} fill="#F97316" fillOpacity={0.2} />
             </AreaChart>
           </ResponsiveContainer>
         )}

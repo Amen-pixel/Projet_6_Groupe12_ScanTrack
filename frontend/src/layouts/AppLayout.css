@@ -69,9 +69,21 @@
   font-size: 13px;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, var(--violet), var(--sky));
+  background: linear-gradient(135deg, var(--primary), var(--accent-chart));
 }
 .page { width: 100%; max-width: 1280px; padding: 8px 32px 48px; }
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
+
+/* Design system 60-30-10 : sidebar et topbar suivent le thème */
+.sidebar { background: var(--bg-card); color: var(--text-main); border-right: 1px solid var(--border); }
+.brand strong { color: var(--text-main); }
+.brand small { color: var(--text-secondary); }
+.nav-link { color: var(--text-secondary); }
+.nav-link:hover { background: var(--primary-soft); color: var(--primary); }
+.nav-link.active { background: var(--primary); color: var(--primary-text); box-shadow: 0 10px 24px rgba(37, 99, 235, .28); }
+.sidebar footer { color: var(--text-secondary); }
+.topbar { background: var(--bg-card); border-bottom-color: var(--border); }
+.user { color: var(--text-main); }
 
 @media (max-width: 860px) {
   .layout { flex-direction: column; }

@@ -3,7 +3,7 @@
 .profile-hero { display: flex; align-items: center; gap: 20px; padding: 26px; margin-bottom: 16px; color: #fff; background: linear-gradient(135deg, var(--night), #12305A); border-radius: var(--radius); box-shadow: var(--shadow); }
 .profile-hero h3 { margin: 0; font-size: 22px; color: #fff; }
 .profile-hero p { margin: 3px 0 0; font-size: 14px; color: #CBD5E1; }
-.profile-avatar { flex-shrink: 0; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; font-size: 26px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--violet), var(--sky)); }
+.profile-avatar { flex-shrink: 0; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; font-size: 26px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--primary), var(--accent-chart)); }
 .profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
 .profile-stat { padding: 18px 20px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 .profile-stat span { display: block; font-size: 13px; color: var(--muted); }
@@ -20,3 +20,6 @@
 .profile-2fa { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
 .profile-logout { display: flex; justify-content: flex-end; }
 @media (max-width: 700px) { .profile-grid, .profile-stats { grid-template-columns: 1fr; } .profile-hero { flex-direction: column; text-align: center; } }
+
+/* Mode sombre : la bannière profil reste foncée (var(--night) devient claire en sombre) */
+[data-theme="dark"] .profile-hero { background: linear-gradient(135deg, #1E293B, #111827); }

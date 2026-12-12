@@ -28,7 +28,7 @@ export default function GeoMap({ countries }) {
                   key={c.name}
                   center={c.position}
                   radius={6 + c.percent / 6}
-                  pathOptions={{ color: '#8B5CF6', fillColor: '#8B5CF6', fillOpacity: 0.7 }}
+                  pathOptions={{ color: '#F97316', fillColor: '#F97316', fillOpacity: 0.7 }}
                 >
                   <Tooltip>{c.name} : {c.percent} %</Tooltip>
                 </CircleMarker>

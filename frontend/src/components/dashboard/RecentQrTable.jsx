@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import Badge from './Badge'
 import ProgressBar from './ProgressBar'
 
-const typeTone = { URL: 'blue', 'Wi-Fi': 'purple', vCard: 'green' }
+const typeTone = { URL: 'blue', 'Wi-Fi': 'orange', vCard: 'green' }
 
 export default function RecentQrTable({ qrs }) {
   return (

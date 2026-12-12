@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../../api/client";
+import { scanBaseUrl } from "../../api/baseUrl";
 
 // Adresse publique du serveur qui traite les scans (route /r/{code})
-const SCAN_BASE = import.meta.env.VITE_SCAN_BASE_URL || "http://127.0.0.1:8000";
+const SCAN_BASE = scanBaseUrl();
 const TYPES = { url: "Lien", text: "Texte", email: "E-mail", sms: "SMS", wifi: "WiFi", vcard: "Carte de contact" };
 
 export default function QrCard({ qr, onUpdate, detail = true }) {

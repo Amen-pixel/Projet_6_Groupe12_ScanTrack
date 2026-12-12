@@ -24,7 +24,7 @@ export default function ScansChart({ byDay, byZone }) {
               <XAxis dataKey="date" tickFormatter={(d) => d.slice(5)} interval="preserveStartEnd" minTickGap={24} />
               <YAxis allowDecimals={false} domain={[0, 'dataMax + 1']} />
               <Tooltip labelFormatter={(d) => `Le ${d}`} formatter={(v) => [v, "Scans"]} />
-              <Line type="monotone" dataKey="count" stroke="#06B6D4" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="count" stroke="#F97316" strokeWidth={2} dot={false} />
             </LineChart>
           </ResponsiveContainer>
         )}
@@ -41,7 +41,7 @@ export default function ScansChart({ byDay, byZone }) {
               <XAxis dataKey="country" />
               <YAxis allowDecimals={false} />
               <Tooltip formatter={(v) => [v, "Scans"]} />
-              <Bar dataKey="count" fill="#06B6D4" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="count" fill="#F97316" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}

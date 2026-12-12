@@ -1,12 +1,13 @@
 import { useState } from "react";
 import api from "../api/client";
+import { scanBaseUrl } from "../api/baseUrl";
 import StyledQr from "../components/qrstyle/StyledQr";
 import StyleEditor from "../components/qrstyle/StyleEditor";
 import { DEFAULT_DESIGN, designToPayload } from "../components/qrstyle/styleUtils";
 import "../components/create/create.css";
 
 // Adresse publique du serveur qui traite les scans (route /r/{code})
-const SCAN_BASE = import.meta.env.VITE_SCAN_BASE_URL || "http://127.0.0.1:8000";
+const SCAN_BASE = scanBaseUrl();
 
 const TYPES = [
   ["url", "Lien (URL)"],

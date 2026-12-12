@@ -18,7 +18,7 @@ export default function ScansChart({ data }) {
       <div className="chart-box">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-            <CartesianGrid stroke="#eef0f7" vertical={false} />
+            <CartesianGrid stroke="var(--border)" vertical={false} />
             <XAxis
               dataKey="day"
               tick={{ fontSize: 11, fill: '#6b7194' }}
@@ -34,9 +34,9 @@ export default function ScansChart({ data }) {
             <Area
               type="monotone"
               dataKey="scans"
-              stroke="#06B6D4"
+              stroke="#F97316"
               strokeWidth={2}
-              fill="#06B6D4"
+              fill="#F97316"
               fillOpacity={0.12}
             />
           </AreaChart>

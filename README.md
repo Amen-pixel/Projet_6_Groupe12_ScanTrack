@@ -286,6 +286,18 @@ Le fichier `.env` du frontend n'est jamais versionné. Variables :
 - `VITE_USE_MOCK=false` : utilise la vraie API pour l'historique et les statistiques (`true` active des données factices, utile sans backend) ;
 - `VITE_SCAN_BASE_URL` (facultatif) : adresse publique du serveur, utilisée dans les liens des QR codes.
 
+### Déploiement en ligne (Render + Neon)
+
+1. Créez un projet PostgreSQL gratuit sur [Neon](https://neon.tech) et copiez sa chaîne de connexion.
+2. Sur Render : **New → Blueprint**, connectez ce dépôt (branche `main`, fichier `render.yaml`), et collez la chaîne Neon dans le champ **`DB_URL`** demandé. Render crée `scantrack-api` (Docker, `backend/`) et `scantrack-web` (Docker, `frontend/`, sert le build Vite et relaie `/api` et `/r` vers l'API).
+3. Les migrations sont jouées automatiquement au démarrage de l'API (entrypoint Docker).
+
+En local, la même pile se lance aussi en une commande (SQLite) :
+
+```bash
+docker compose up --build   # http://localhost:3000
+```
+
 ### Scanner un QR code avec un téléphone
 
 Le téléphone doit pouvoir joindre le serveur. Avec un Codespace :
@@ -304,7 +316,7 @@ Pour remplir l'historique et les statistiques avec des données d'exemple : `php
 - **Authentification à deux facteurs** : prévue, pas encore disponible.
 - **Exports CSV et PDF** de l'historique : non réalisés.
 - **Tests automatiques** : non réalisés. Les parcours principaux ont été vérifiés manuellement.
-- **Déploiement en ligne** : non réalisé. Pour un hébergement, adapter `backend/config/cors.php` (aujourd'hui limité à `localhost:5173`) et restreindre la confiance aux relais (`trustProxies` accepte tous les relais).
+- **Déploiement en ligne** : via le Blueprint Render (`render.yaml` à la racine : API Docker + frontend Docker avec proxy `/api` et `/r`) sur une base **PostgreSQL Neon** gratuite (variable `DB_URL` à saisir lors de la création du Blueprint).
 - **Géolocalisation** : approximative, déduite de l'adresse IP, et limitée par le service gratuit utilisé. Une base GeoLite2 hors ligne serait plus robuste.
 - **QR codes dynamiques** : le visiteur doit avoir accès à Internet, puisque le scan passe par la plateforme.
 - **QR code WiFi** : il affiche le réseau et le mot de passe, mais ne connecte pas le téléphone automatiquement.
