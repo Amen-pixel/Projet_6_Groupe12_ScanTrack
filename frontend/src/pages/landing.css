@@ -121,3 +121,60 @@ html { scroll-behavior: smooth; }
 [data-theme="dark"] .lp-faq details { background: var(--bg-card); border-color: var(--border); }
 [data-theme="dark"] .lp-chip { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); }
 [data-theme="dark"] .lp-btn-white { color: #0F172A; }
+
+/* ═══════════ Animations landing : révélations, inclinaisons, flip, flottement ═══════════ */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.lp-grid3 .reveal, .lp-steps .reveal, .lp-grid4 .reveal { height: 100%; }
+.lp-card { height: 100%; }
+.lp-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 22px 44px rgba(15, 23, 42, .14); }
+.lp-card:hover .lp-icon { animation: lp-icon-bounce .65s ease; }
+@keyframes lp-icon-bounce {
+  30% { transform: translateY(-4px) scale(1.1) rotate(-5deg); }
+  60% { transform: translateY(1px) scale(1.03) rotate(3deg); }
+}
+.tilt-wrap { perspective: 1000px; height: 100%; }
+.tilt-inner { transition: transform .18s ease-out; will-change: transform; height: 100%; }
+.lp-qrbox { height: 100%; transition: box-shadow .3s ease; }
+.flip-scene { perspective: 1400px; cursor: pointer; outline: none; }
+.flip-scene:focus-visible .flip-inner { outline: 3px solid var(--primary); outline-offset: 6px; border-radius: 28px; }
+.flip-inner { position: relative; transform-style: preserve-3d; transition: transform .85s cubic-bezier(.45,.05,.25,1); }
+.flip-inner.flipped { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { position: absolute; inset: 0; transform: rotateY(180deg); }
+.lp-qrback {
+  height: 100%; transform: rotate(2deg); border-radius: 28px; padding: 26px;
+  background: linear-gradient(150deg, #1E1B4B, #134E4A); color: #fff;
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45);
+}
+.lp-qrback h3 { color: #fff; margin: 0 0 4px; font-size: 20px; }
+.lp-qrback p { color: rgba(255,255,255,.82); margin: 0; font-size: 14px; line-height: 1.55; }
+.lp-qrback .back-hint { margin-top: 10px; font-size: 12px; color: #5eead4; font-weight: 700; }
+.lp-qrcard { animation: lp-float 3.8s ease-in-out infinite alternate; }
+@keyframes lp-float {
+  from { transform: rotate(2deg) translateY(0); }
+  to { transform: rotate(.6deg) translateY(-9px); }
+}
+.lp-chip { animation: lp-chip-float 4.2s ease-in-out infinite alternate; }
+.lp-chip.b { animation-delay: .8s; }
+.lp-chip.c { animation-delay: 1.6s; }
+@keyframes lp-chip-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-7px); }
+}
+.lp-step { transition: transform .25s ease; }
+.lp-step:hover { transform: translateY(-5px); }
+.lp-step:hover .lp-num { animation: lp-num-bounce .6s ease; }
+@keyframes lp-num-bounce {
+  35% { transform: translateY(-6px) scale(1.12) rotate(-4deg); }
+  70% { transform: translateY(1px) scale(1.03) rotate(2deg); }
+}
+.lp-use { transition: transform .25s ease, box-shadow .25s ease; }
+.lp-use:hover { transform: translateY(-6px) rotate(.4deg); box-shadow: 0 20px 40px rgba(15, 23, 42, .13); }
+.lp-tag { display: inline-block; transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+.lp-tag:hover { transform: translateY(-2px) scale(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .tilt-inner, .flip-inner { transition: none !important; }
+  .lp-qrcard, .lp-chip, .lp-card:hover .lp-icon, .lp-step:hover .lp-num { animation: none !important; }
+}

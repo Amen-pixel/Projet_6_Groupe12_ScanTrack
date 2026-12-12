@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ThemeToggle } from "../theme";
+import { FlipCard, Reveal, Tilt } from "../components/motion";
 import StyledQr from "../components/qrstyle/StyledQr";
 import { DEFAULT_DESIGN } from "../components/qrstyle/styleUtils";
 import "./landing.css";
@@ -120,9 +121,25 @@ export default function Landing() {
           </div>
 
           <div className="lp-stage">
-            <div className="lp-qrcard">
-              <StyledQr link={DEMO_LINK} design={HERO_DESIGN} downloads={false} />
-            </div>
+            <Tilt max={7}>
+              <FlipCard
+                label="Retourner la carte QR code"
+                front={(
+                  <div className="lp-qrcard">
+                    <StyledQr link={DEMO_LINK} design={HERO_DESIGN} downloads={false} />
+                  </div>
+                )}
+                back={(
+                  <div className="lp-qrback">
+                    <h3>Derrière ce QR code</h3>
+                    <p>Limite : 500 scans</p>
+                    <p>Cotonou, Bénin · à l’instant</p>
+                    <p>Destination modifiable à tout moment, sans réimprimer.</p>
+                    <p className="back-hint">Cliquez pour retourner la carte</p>
+                  </div>
+                )}
+              />
+            </Tilt>
             <span className="lp-chip a"><i className="lp-dot" />Limite : 500 scans</span>
             <span className="lp-chip b">Cotonou, Bénin · à l’instant</span>
             <span className="lp-chip c">Destination modifiée</span>
@@ -138,14 +155,16 @@ export default function Landing() {
             <p>Un QR code n’est plus un simple dessin : c’est un lien que vous contrôlez et que vous mesurez.</p>
           </div>
           <div className="lp-grid3">
-            {FEATURES.map((f) => (
-              <article key={f.title} className="lp-card">
-                <div className="lp-icon" style={{ background: `linear-gradient(135deg, ${f.color[0]}, ${f.color[1]})` }}>
-                  <Icon name={f.icon} />
-                </div>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </article>
+            {FEATURES.map((f, i) => (
+              <Reveal key={f.title} delay={i * 90}>
+                <article className="lp-card">
+                  <div className="lp-icon" style={{ background: `linear-gradient(135deg, ${f.color[0]}, ${f.color[1]})` }}>
+                    <Icon name={f.icon} />
+                  </div>
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -160,11 +179,13 @@ export default function Landing() {
           </div>
           <div className="lp-showcase">
             {SHOWCASE.map((s) => (
-              <div key={s.title} className="lp-qrbox">
-                <StyledQr link={DEMO_LINK} design={s.design} downloads={false} />
-                <strong>{s.title}</strong>
-                <span>{s.text}</span>
-              </div>
+              <Tilt key={s.title} max={5}>
+                <div className="lp-qrbox">
+                  <StyledQr link={DEMO_LINK} design={s.design} downloads={false} />
+                  <strong>{s.title}</strong>
+                  <span>{s.text}</span>
+                </div>
+              </Tilt>
             ))}
           </div>
           <div className="lp-tags">
@@ -183,11 +204,13 @@ export default function Landing() {
           </div>
           <div className="lp-steps">
             {STEPS.map((s, i) => (
-              <div key={s.title} className="lp-step">
-                <div className="lp-num">{i + 1}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
+              <Reveal key={s.title} delay={i * 130}>
+                <div className="lp-step">
+                  <div className="lp-num">{i + 1}</div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -200,11 +223,13 @@ export default function Landing() {
             <h2>Pour tous ceux qui ont quelque chose à partager</h2>
           </div>
           <div className="lp-grid4">
-            {USES.map((u) => (
-              <article key={u.title} className="lp-use" style={{ borderTopColor: u.color }}>
-                <h3>{u.title}</h3>
-                <p>{u.text}</p>
-              </article>
+            {USES.map((u, i) => (
+              <Reveal key={u.title} delay={i * 90}>
+                <article className="lp-use" style={{ borderTopColor: u.color }}>
+                  <h3>{u.title}</h3>
+                  <p>{u.text}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
