@@ -72,7 +72,7 @@ L'interface adopte un design system moderne (bleu azur `#2563EB` + orange corail
       <sub><b>Historique</b> : IP, pays, ville, appareil et filtres</sub>
     </td>
     <td width="33%" align="center">
-      <img src="docs/capture-06-statistiques.png" alt="Statistiques des scans" width="100%"><br>
+      <img src="docs/statistiques.png" alt="Statistiques des scans" width="100%"><br>
       <sub><b>Statistiques</b> : scans par jour, par pays et classement</sub>
     </td>
   </tr>
