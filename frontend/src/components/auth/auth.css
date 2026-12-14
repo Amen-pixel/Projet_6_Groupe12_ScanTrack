@@ -28,3 +28,8 @@
 .auth-info { margin: 0 0 16px; font-size: 15px; line-height: 1.7; }
 
 .auth-back { display: inline-block; margin-bottom: 18px; font-size: 13px; font-weight: 600; color: var(--link); }
+
+@media (max-width: 480px) {
+  .auth-page { padding: 16px; }
+  .auth-card { padding: 24px 20px; }
+}

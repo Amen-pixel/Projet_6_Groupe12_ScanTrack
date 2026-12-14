@@ -90,7 +90,7 @@ export default function Landing() {
               <Link to="/dashboard" className="lp-btn lp-btn-primary lp-btn-sm">Mon tableau de bord</Link>
             ) : (
               <>
-                <Link to="/login" className="lp-btn lp-btn-ghost lp-btn-sm">Se connecter</Link>
+                <Link to="/login" className="lp-btn lp-btn-ghost lp-btn-sm lp-login-link">Se connecter</Link>
                 <Link to="/register" className="lp-btn lp-btn-primary lp-btn-sm">Commencer</Link>
               </>
             )}

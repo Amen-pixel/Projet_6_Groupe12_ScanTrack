@@ -51,6 +51,15 @@
   .dash-row, .dash-row-even { grid-template-columns: 1fr; }
   .geo { flex-direction: column; }
   .geo-list { width: auto; }
+  /* En colonne, flex:1 écraserait la hauteur : on la fige explicitement */
+  .map-box { flex: none; width: 100%; height: 220px; }
+}
+@media (max-width: 480px) {
+  .stat-value { font-size: 26px; }
+  .dashboard h1 { font-size: 24px; }
+  .period-switch { max-width: 100%; overflow-x: auto; }
+  .period-switch button { padding: 8px 12px; white-space: nowrap; }
+  .card { padding: 16px; }
 }
 
 /* Mode sombre : cartes statistiques sur fond ardoise */

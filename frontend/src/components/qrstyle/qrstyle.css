@@ -37,5 +37,6 @@
 .se-dropzone-text { display: flex; flex-direction: column; gap: 2px; }
 .se-dropzone-text strong { font-size: 14px; color: var(--text-main); }
 .se-dropzone-text small { font-size: 12px; color: var(--text-secondary); }
+@media (max-width: 480px) { .se-dropzone { min-width: 0; } }
 .se-warn { padding: 10px 12px; font-size: 13px; color: #B45309; background: #FEF3C7; border-radius: 12px; }
 .se-error { font-size: 13px; color: var(--danger); }

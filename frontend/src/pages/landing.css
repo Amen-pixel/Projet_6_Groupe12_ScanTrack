@@ -103,6 +103,19 @@ html { scroll-behavior: smooth; }
   .lp-section, .lp-dark { padding: 64px 0; }
   .lp-qrcard { transform: none; }
   .lp-footer a { margin: 0 16px 0 0; }
+  /* Nav mobile compacte : marque + thème + CTA principal (connexion accessible via la page d'inscription) */
+  .lp-nav .lp-wrap { gap: 10px; padding-left: 16px; padding-right: 16px; }
+  .lp-brand { font-size: 17px; gap: 8px; }
+  .lp-brand i { width: 34px; height: 34px; }
+  .lp-actions { gap: 8px; }
+  .lp-actions .lp-btn { padding: 8px 12px; font-size: 13px; }
+  .lp-login-link { display: none; }
+  .lp-chip { display: none; }
+}
+@media (max-width: 480px) {
+  .lp-brand { font-size: 0; gap: 0; }
+  .lp-brand i { width: 36px; height: 36px; }
+  .lp-lead { font-size: 16px; }
 }
 
 /* Design system : boutons primaires + surfaces du mode sombre (landing) */

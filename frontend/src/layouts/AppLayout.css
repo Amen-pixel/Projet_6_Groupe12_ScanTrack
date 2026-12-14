@@ -87,8 +87,33 @@
 
 @media (max-width: 860px) {
   .layout { flex-direction: column; }
-  .sidebar { position: static; width: 100%; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; }
-  .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+  .sidebar { position: static; width: 100%; height: auto; flex-direction: column; gap: 10px; padding: 12px 16px; }
+  .brand { flex-direction: row; align-items: center; gap: 10px; }
+  .brand strong { font-size: 18px; }
+  .brand strong::before { width: 36px; height: 36px; border-radius: 10px; }
+  .brand small { display: none; }
+  .sidebar nav {
+    flex: none;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .sidebar nav::-webkit-scrollbar { display: none; }
+  .nav-link { white-space: nowrap; padding: 8px 14px; font-size: 13px; }
   .sidebar footer { display: none; }
   .topbar, .page { padding-left: 16px; padding-right: 16px; }
+}
+
+@media (max-width: 640px) {
+  .topbar { gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+  .topbar .sb { flex: 1 1 auto; min-width: 0; }
+  .topbar-actions { flex-shrink: 0; gap: 8px; }
+  .user { gap: 0; }
+  .user > span:not(.avatar) { display: none; }
+  .avatar { flex-shrink: 0; }
+  .theme-toggle-btn { padding: 8px 10px; }
+  .hist-page h2, .create-page h2, .myqr-page h2 { font-size: 24px; }
 }
