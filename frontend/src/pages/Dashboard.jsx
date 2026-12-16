@@ -25,7 +25,7 @@ const shortDay = (s) =>
   new Date(`${s}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
 
 // Transforme les réponses de l'API en données pour les composants
-function build({ qrs, stats, month }, period) {
+function build({ qrs, stats, month, mapPoints }, period) {
   const active = qrs.filter((q) => q.is_active).length
   return {
     cards: [
@@ -47,6 +47,17 @@ function build({ qrs, stats, month }, period) {
     })),
     top: stats.top_qr.map((t) => ({ id: t.qr_id, name: t.name, scans: t.count })),
     byDay: stats.by_day.map((d) => ({ day: shortDay(d.date), scans: d.count })),
+    points: (mapPoints || []).map((p) => ({
+      lat: p.lat,
+      lng: p.lng,
+      accuracy: p.accuracy,
+      geo_source: p.geo_source,
+      country: p.country,
+      city: p.city,
+      device: p.device,
+      scanned_at: p.scanned_at,
+      qr_name: p.qr_name,
+    })),
     countries: stats.by_zone.map((z) => ({
       name: z.country,
       percent: stats.total ? Math.round((z.count / stats.total) * 100) : 0,
@@ -67,9 +78,10 @@ export default function Dashboard() {
       api.get('/qr'),
       api.get('/scans/stats', { params: { from: daysAgo(period - 1) } }),
       api.get('/scans/stats', { params: { from: monthStart() } }),
+      api.get('/scans/map-points').catch(() => ({ data: [] })),
     ])
-      .then(([qr, stats, month]) => {
-        if (!cancelled) setData({ qrs: qr.data, stats: stats.data, month: month.data })
+      .then(([qr, stats, month, mapPoints]) => {
+        if (!cancelled) setData({ qrs: qr.data, stats: stats.data, month: month.data, mapPoints: mapPoints.data })
       })
       .catch(() => {
         if (!cancelled) setError('Impossible de charger le tableau de bord. Réessaie.')
@@ -109,7 +121,7 @@ export default function Dashboard() {
           </div>
           <div className="dash-row dash-row-even">
             <ScansChart data={v.byDay} />
-            <GeoMap countries={v.countries} />
+            <GeoMap countries={v.countries} points={v.points} />
           </div>
           <div className="dash-row">
             <RecentQrTable qrs={v.recent} />

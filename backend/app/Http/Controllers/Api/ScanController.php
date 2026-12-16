@@ -42,6 +42,10 @@ class ScanController extends Controller
                 'country' => $s->country,
                 'city' => $s->city,
                 'device' => $s->device,
+                'latitude' => $s->latitude,
+                'longitude' => $s->longitude,
+                'accuracy' => $s->accuracy,
+                'geo_source' => $s->geo_source,
             ]),
             'meta' => [
                 'current_page' => $page->currentPage(),
@@ -94,5 +98,36 @@ class ScanController extends Controller
             'countries' => (clone $base)->whereNotNull('country')->distinct()->orderBy('country')->pluck('country'),
             'cities' => (clone $base)->whereNotNull('city')->distinct()->orderBy('city')->pluck('city'),
         ]);
+    }
+
+    // GET /api/scans/map-points : un point par scan localisé (pour la carte du tableau de bord)
+    // Coordonnées GPS précises si le visiteur a partagé sa position, sinon ville IP.
+    public function mapPoints(Request $request)
+    {
+        $request->validate([
+            'qr_id' => ['nullable', 'integer'],
+        ]);
+
+        $scans = Scan::query()
+            ->whereIn('qr_code_id', $request->user()->qrCodes()->select('id'))
+            ->whereNotNull('latitude')
+            ->whereNotNull('longitude')
+            ->when($request->filled('qr_id'), fn ($q) => $q->where('qr_code_id', $request->qr_id))
+            ->with('qrCode:id,name')
+            ->latest('scanned_at')
+            ->take(500)
+            ->get();
+
+        return response()->json($scans->map(fn ($s) => [
+            'lat' => (float) $s->latitude,
+            'lng' => (float) $s->longitude,
+            'accuracy' => $s->accuracy,
+            'geo_source' => $s->geo_source,
+            'country' => $s->country,
+            'city' => $s->city,
+            'device' => $s->device,
+            'scanned_at' => $s->scanned_at,
+            'qr_name' => $s->qrCode?->name,
+        ]));
     }
 }

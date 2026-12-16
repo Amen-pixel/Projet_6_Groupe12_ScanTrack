@@ -23,6 +23,7 @@ export default function HistoryTable({ scans, page, lastPage, total, onPage }) {
               <th>Adresse IP</th>
               <th>Pays</th>
               <th>Ville</th>
+              <th>Position</th>
               <th>Appareil</th>
             </tr>
           </thead>
@@ -33,6 +34,23 @@ export default function HistoryTable({ scans, page, lastPage, total, onPage }) {
                 <td>{s.ip_address}</td>
                 <td>{s.country || "—"}</td>
                 <td>{s.city || "—"}</td>
+                <td>
+                  {s.latitude != null && s.longitude != null ? (
+                    <>
+                      {Number(s.latitude).toFixed(5)}, {Number(s.longitude).toFixed(5)}
+                      <br />
+                      {s.geo_source === "gps" ? (
+                        <span className="badge badge-orange">
+                          GPS{s.accuracy != null ? ` ±${s.accuracy} m` : ""}
+                        </span>
+                      ) : (
+                        <span className="badge badge-blue">IP</span>
+                      )}
+                    </>
+                  ) : (
+                    "—"
+                  )}
+                </td>
                 <td>{s.device || "—"}</td>
               </tr>
             ))}

@@ -38,6 +38,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/scans', [ScanController::class, 'index']);
     Route::get('/scans/stats', [ScanController::class, 'stats']);
     Route::get('/scans/zones', [ScanController::class, 'zones']);
+    Route::get('/scans/map-points', [ScanController::class, 'mapPoints']);
 
     // QR codes
     Route::get('/qr', [QrManageController::class, 'index']);

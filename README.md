@@ -131,7 +131,7 @@ L'interface adopte un design system moderne (bleu azur `#2563EB` + orange corail
 **Suivi**
 - Historique de chaque scan : date, adresse IP, pays, ville et appareil, avec filtres par QR code, période et zone. **Position GPS précise du téléphone** lorsque le visiteur accepte de la partager au scan (bouton « Partager ma position »), sinon ville approximative déduite de l'adresse IP.
 - Statistiques : scans par jour, par pays et classement des QR codes les plus scannés.
-- Tableau de bord : indicateurs, courbe sur 7, 30 ou 90 jours, carte des scans (marqueurs orange corail) et QR codes récents.
+- Tableau de bord : indicateurs, courbe sur 7, 30 ou 90 jours, carte des scans (**un point par scan localisé** — orange pour le GPS précis, bleu pour la ville IP — avec le détail de chaque scan au clic sur le point) et QR codes récents.
 
 **Site public**
 - Page d'accueil animée qui présente la plateforme (QR qui pivote au clic, inclinaisons au survol, révélations au scroll), avec connexion et inscription. Les liens des QR codes utilisent l'origine publique du site, relayée vers l'API par le proxy frontend (`/api` et `/r`).
