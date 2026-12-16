@@ -416,7 +416,7 @@ Les tests automatiques couvrent aujourd'hui le squelette Laravel (tests d'exempl
 - **QR code WiFi** : connexion directe au scan (les paramètres du réseau sont dans le QR), mais ces scans ne sont pas comptés et la limite de scans ne s'applique pas, puisque le téléphone se connecte sans passer par la plateforme.
 - **Position GPS** : fournie uniquement avec l'accord explicite du visiteur (fenêtre de permission du navigateur, HTTPS requis) — jamais en arrière-plan. Les QR codes WiFi directs et les fichiers vCard ne transmettent pas de position.
 - **Modification d'un QR code** : les champs des types e-mail, SMS, WhatsApp, WiFi et carte de contact ne sont pas modifiables après création (le nom, le design, la limite et l'état le sont).
-- **Hébergement gratuit** : veille automatique des services Render et expiration de la base Neon gratuite après 30 jours (voir ci-dessus) — pour une exploitation durable, passer les services en plans payants avec sauvegardes.
+- **Hébergement gratuit** : les services Render gratuits se mettent en veille après 15 minutes d'inactivité (réveil automatique en ~1 minute à la visite suivante) et consomment un quota mensuel d'heures d'instance ; la base Neon gratuite, elle, ne supprime pas les projets inactifs (son calcul se met en pause après 5 minutes et redémarre à la requête suivante, données conservées) mais dispose aussi de quotas mensuels (compute, transferts). En cas de dépassement de quota, suspension temporaire jusqu'au mois suivant, sans perte de données. Pour une exploitation durable, passer les services en plans payants avec sauvegardes.
 
 ## Organisation de l'équipe
 
