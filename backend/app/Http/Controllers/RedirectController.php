@@ -126,7 +126,9 @@ class RedirectController extends Controller
         $qr = QrCode::where('short_code', $code)->firstOrFail();
         $scan = Scan::whereKey($data['scan_id'])->where('qr_code_id', $qr->id)->first();
 
-        if ($scan && $scan->latitude === null) {
+        // Le GPS partagé remplace les coordonnées IP provisoires déjà remplies
+        // entre-temps, mais n'écrase jamais un premier partage GPS.
+        if ($scan && $scan->geo_source !== 'gps') {
             $scan->update([
                 'latitude' => (float) $data['lat'],
                 'longitude' => (float) $data['lng'],
