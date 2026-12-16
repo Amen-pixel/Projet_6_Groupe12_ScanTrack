@@ -26,7 +26,7 @@ const FEATURES = [
   { icon: "chart", color: ["#06B6D4", "#0E7490"], title: "Statistiques en temps réel", text: "Scans par jour, QR codes les plus scannés, chiffres du mois : tout se lit d’un coup d’œil sur votre tableau de bord." },
   { icon: "pin", color: ["#10B981", "#047857"], title: "D’où viennent vos scans", text: "Pays et ville de chaque scan, avec une carte et des filtres. La localisation est approximative, déduite de l’adresse IP." },
   { icon: "clock", color: ["#F59E0B", "#B45309"], title: "Historique détaillé", text: "Date, heure, adresse IP, pays, ville et appareil de chaque scan, filtrables par période et par zone." },
-  { icon: "grid", color: ["#38BDF8", "#F97316"], title: "Six types de QR codes", text: "Lien, texte, e-mail, SMS, WiFi et carte de contact : un seul outil pour tous vos usages." },
+  { icon: "grid", color: ["#38BDF8", "#F97316"], title: "Sept types de QR codes", text: "Lien, texte, e-mail, SMS, WhatsApp, WiFi et carte de contact : un seul outil pour tous vos usages." },
 ];
 
 const STEPS = [

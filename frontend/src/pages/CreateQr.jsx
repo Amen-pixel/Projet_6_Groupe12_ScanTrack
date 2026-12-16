@@ -14,6 +14,7 @@ const TYPES = [
   ["text", "Texte"],
   ["email", "E-mail"],
   ["sms", "SMS"],
+  ["whatsapp", "WhatsApp"],
   ["wifi", "WiFi"],
   ["vcard", "Carte de contact (vCard)"],
 ];
@@ -30,6 +31,10 @@ const FIELDS = {
   sms: [
     { key: "phone", label: "Numéro de téléphone", placeholder: "+229 01 23 45 67" },
     { key: "message", label: "Message (facultatif)" },
+  ],
+  whatsapp: [
+    { key: "phone", label: "Numéro WhatsApp (avec l'indicatif du pays)", placeholder: "+229 01 23 45 67", type: "tel" },
+    { key: "message", label: "Message pré-rempli (facultatif)", placeholder: "Bonjour ! Je vous écris depuis votre QR code…" },
   ],
   wifi: [
     { key: "ssid", label: "Nom du réseau WiFi" },

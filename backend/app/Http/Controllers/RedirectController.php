@@ -17,7 +17,7 @@ class RedirectController extends Controller
             return $this->unavailable('Ce QR code est désactivé.');
         }
 
-        abort_unless(in_array($qr->type, ['url', 'text', 'email', 'sms', 'wifi', 'vcard']), 404);
+        abort_unless(in_array($qr->type, ['url', 'text', 'email', 'sms', 'wifi', 'vcard', 'whatsapp']), 404);
 
         // Une adresse web doit commencer par http:// ou https://
         if ($qr->type === 'url') {
@@ -56,7 +56,7 @@ class RedirectController extends Controller
             }
         })->afterResponse();
 
-        // Les types e-mail, SMS, WiFi et vCard gardent leurs champs en JSON
+        // Les types e-mail, SMS, WiFi, vCard et WhatsApp gardent leurs champs en JSON
         $info = json_decode($qr->content, true) ?? [];
 
         return match ($qr->type) {
@@ -75,6 +75,8 @@ class RedirectController extends Controller
                 'label' => 'Ouvrir mes messages',
                 'link' => $this->link('sms:'.($info['phone'] ?? ''), ['body' => $info['message'] ?? null]),
             ]),
+            // WhatsApp : redirection directe vers la conversation (wa.me)
+            'whatsapp' => redirect()->away($this->whatsappLink($info)),
             'wifi' => view('qr.wifi', [
                 'ssid' => $info['ssid'] ?? '',
                 'password' => $info['password'] ?? '',
@@ -93,6 +95,17 @@ class RedirectController extends Controller
         $query = http_build_query(array_filter($params), '', '&', PHP_QUERY_RFC3986);
 
         return $query ? "$base?$query" : $base;
+    }
+
+    // Lien wa.me : ouvre directement la conversation WhatsApp avec le numéro
+    // (aucun besoin d'enregistrer le contact), message pré-rempli en option
+    private function whatsappLink(array $i): string
+    {
+        $digits = preg_replace('/\D+/', '', (string) ($i['phone'] ?? ''));
+        $url = 'https://wa.me/'.$digits;
+        $message = trim((string) ($i['message'] ?? ''));
+
+        return $message !== '' ? $url.'?text='.rawurlencode($message) : $url;
     }
 
     // Fabrique le fichier de contact (.vcf)

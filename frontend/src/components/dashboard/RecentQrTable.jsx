@@ -3,6 +3,7 @@ import Badge from './Badge'
 import ProgressBar from './ProgressBar'
 
 const typeTone = { URL: 'blue', 'Wi-Fi': 'orange', vCard: 'green' }
+const typeLabel = { url: 'URL', text: 'Texte', email: 'E-mail', sms: 'SMS', wifi: 'Wi-Fi', vcard: 'vCard', whatsapp: 'WhatsApp' }
 
 export default function RecentQrTable({ qrs }) {
   return (
@@ -31,7 +32,7 @@ export default function RecentQrTable({ qrs }) {
                   <strong>{qr.name}</strong>
                   <div className="muted small">{qr.sub}</div>
                 </td>
-                <td><Badge tone={typeTone[qr.type] ?? 'blue'}>{qr.type}</Badge></td>
+                <td><Badge tone={typeTone[typeLabel[qr.type] ?? qr.type] ?? 'blue'}>{typeLabel[qr.type] ?? qr.type}</Badge></td>
                 <td>
                   <Badge tone={qr.status === 'Actif' ? 'green' : 'gray'}>{qr.status}</Badge>
                 </td>

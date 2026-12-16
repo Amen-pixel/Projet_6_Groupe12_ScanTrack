@@ -7,6 +7,7 @@ use App\Models\QrCode;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class QrCodeController extends Controller
 {
@@ -27,6 +28,10 @@ class QrCodeController extends Controller
                 'phone' => ['required', 'string', 'max:30'],
                 'message' => ['nullable', 'string', 'max:500'],
             ],
+            'whatsapp' => [
+                'phone' => ['required', 'string', 'max:30', 'regex:/^\+?[0-9\s().-]+$/'],
+                'message' => ['nullable', 'string', 'max:500'],
+            ],
             'wifi' => [
                 'ssid' => ['required', 'string', 'max:100'],
                 'password' => ['nullable', 'string', 'max:100'],
@@ -44,13 +49,25 @@ class QrCodeController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'type' => ['required', 'in:url,text,email,sms,wifi,vcard'],
+            'type' => ['required', 'in:url,text,email,sms,wifi,vcard,whatsapp'],
             'max_scans' => ['nullable', 'integer', 'min:1'], // vide = illimité
             'foreground_color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'background_color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
             ...QrCode::styleRules(),
             ...$fields,
         ]);
+
+        // WhatsApp : numéro nettoyé en chiffres au format international
+        // (attendu par les liens wa.me, sans « + », espaces ni séparateurs)
+        if ($type === 'whatsapp') {
+            $digits = preg_replace('/\D+/', '', $data['phone']);
+            if (strlen($digits) < 7 || strlen($digits) > 15) {
+                throw ValidationException::withMessages([
+                    'phone' => ["Numéro invalide : mets le numéro au format international, avec l'indicatif du pays (ex. +229 01 23 45 67)."],
+                ]);
+            }
+            $data['phone'] = $digits;
+        }
 
         // URL et texte : contenu tel quel. Autres types : les champs sont gardés en JSON.
         $content = in_array($type, ['url', 'text'])

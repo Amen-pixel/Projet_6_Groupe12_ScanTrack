@@ -5,7 +5,7 @@ import { scanBaseUrl } from "../../api/baseUrl";
 
 // Adresse publique du serveur qui traite les scans (route /r/{code})
 const SCAN_BASE = scanBaseUrl();
-const TYPES = { url: "Lien", text: "Texte", email: "E-mail", sms: "SMS", wifi: "WiFi", vcard: "Carte de contact" };
+const TYPES = { url: "Lien", text: "Texte", email: "E-mail", sms: "SMS", wifi: "WiFi", vcard: "Carte de contact", whatsapp: "WhatsApp" };
 
 export default function QrCard({ qr, onUpdate, detail = true }) {
   const [draft, setDraft] = useState(qr.max_scans ?? "");
