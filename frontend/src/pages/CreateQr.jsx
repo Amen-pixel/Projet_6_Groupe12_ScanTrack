@@ -97,7 +97,9 @@ export default function CreateQr() {
     }
   };
 
-  const link = created ? `${SCAN_BASE}/r/${created.short_code}` : `${SCAN_BASE}/r/apercu`;
+  // WiFi : le QR encode directement les paramètres du réseau (connexion en un appui au scan)
+  const wifiPayload = (q) => q?.type === "wifi" && typeof q.content === "string" && q.content.startsWith("WIFI:");
+  const link = created ? (wifiPayload(created) ? created.content : `${SCAN_BASE}/r/${created.short_code}`) : `${SCAN_BASE}/r/apercu`;
 
   return (
     <div className="create-page" style={{ maxWidth: 1100 }}>
@@ -163,7 +165,11 @@ export default function CreateQr() {
           <h3>{created ? `QR code créé : ${created.name}` : "Aperçu en direct"}</h3>
           <StyledQr link={link} design={design} />
           {created ? (
-            <p className="create-link">{link}</p>
+            wifiPayload(created) ? (
+              <p className="create-hint">Ce QR code connecte directement au réseau WiFi au scan — ces scans ne sont pas comptés dans les statistiques.</p>
+            ) : (
+              <p className="create-link">{link}</p>
+            )
           ) : (
             <p className="create-hint">Aperçu : le vrai lien est généré à la création.</p>
           )}

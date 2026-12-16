@@ -95,7 +95,10 @@ export default function QrDetail() {
       <div className="qrd-grid">
         <section className="card qrd-card qrd-sticky">
           <h3>Aperçu</h3>
-          <StyledQr link={`${SCAN_BASE}/r/${qr.short_code}`} design={design} />
+          <StyledQr
+            link={qr.type === "wifi" && qr.content?.startsWith("WIFI:") ? qr.content : `${SCAN_BASE}/r/${qr.short_code}`}
+            design={design}
+          />
         </section>
 
         <form className="card qrd-card qrd-form" onSubmit={save}>

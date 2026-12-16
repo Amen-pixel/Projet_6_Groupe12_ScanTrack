@@ -8,7 +8,7 @@ import GeoMap from '../components/dashboard/GeoMap'
 import './Dashboard.css'
 
 const periods = [7, 30, 90]
-const TYPES = { url: 'URL', text: 'Texte', email: 'E-mail', sms: 'SMS', wifi: 'Wi-Fi', vcard: 'vCard' }
+const TYPES = { url: 'URL', text: 'Texte', email: 'E-mail', sms: 'SMS', wifi: 'Wi-Fi', vcard: 'vCard', whatsapp: 'WhatsApp' }
 
 const iso = (d) => d.toISOString().slice(0, 10)
 const daysAgo = (n) => {

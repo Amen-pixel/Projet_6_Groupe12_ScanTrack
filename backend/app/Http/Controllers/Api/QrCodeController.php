@@ -69,10 +69,26 @@ class QrCodeController extends Controller
             $data['phone'] = $digits;
         }
 
-        // URL et texte : contenu tel quel. Autres types : les champs sont gardés en JSON.
-        $content = in_array($type, ['url', 'text'])
-            ? $data['content']
-            : json_encode(array_intersect_key($data, $fields), JSON_UNESCAPED_UNICODE);
+        // WiFi : le QR contient directement les paramètres du réseau au format
+        // standard WIFI:... — au scan, le téléphone propose la connexion en un appui.
+        // Contrepartie assumée : ces scans ne passent pas par /r/{code}, donc pas de comptage.
+        if ($type === 'wifi') {
+            $esc = fn ($v) => str_replace(
+                ['\\', ';', ',', ':', '"'],
+                ['\\\\', '\\;', '\\,', '\\:', '\\"'],
+                (string) $v
+            );
+            $content = 'WIFI:T:'.$data['security'].';S:'.$esc($data['ssid']).';';
+            if ($data['security'] !== 'nopass' && ! empty($data['password'])) {
+                $content .= 'P:'.$esc($data['password']).';';
+            }
+            $content .= ';';
+        } elseif (in_array($type, ['url', 'text'])) {
+            $content = $data['content'];
+        } else {
+            // Autres types : les champs sont gardés en JSON.
+            $content = json_encode(array_intersect_key($data, $fields), JSON_UNESCAPED_UNICODE);
+        }
 
         $qrCode = $request->user()->qrCodes()->create([
             'name' => $data['name'],

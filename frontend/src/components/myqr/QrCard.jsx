@@ -42,7 +42,10 @@ export default function QrCard({ qr, onUpdate, detail = true }) {
         </span>
       </div>
       <p className="myqr-meta">
-        {TYPES[qr.type] || qr.type} · {SCAN_BASE}/r/{qr.short_code}
+        {TYPES[qr.type] || qr.type} ·{" "}
+        {qr.type === "wifi" && qr.content?.startsWith("WIFI:")
+          ? "connexion directe au réseau (scan non compté)"
+          : `${SCAN_BASE}/r/${qr.short_code}`}
       </p>
       <p>
         {qr.scan_count} scan(s)
