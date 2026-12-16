@@ -16,7 +16,7 @@ class ReverseGeocoder
 
         return Cache::remember($key, 2592000, function () use ($lat, $lng) {
             try {
-                $r = Http::timeout(4)
+                $r = Http::timeout(6)
                     ->withHeaders(['User-Agent' => 'ScanTrack/1.0 (projet scolaire, contact: dev@scantrack.local)'])
                     ->get('https://nominatim.openstreetmap.org/reverse', [
                         'lat' => $lat,

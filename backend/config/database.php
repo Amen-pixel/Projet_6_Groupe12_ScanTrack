@@ -97,6 +97,9 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // Le pooler Neon (PgBouncer) ne tolère pas les requêtes préparées
+            // côté serveur réutilisées entre connexions : on les émule côté client.
+            'options' => [PDO::ATTR_EMULATE_PREPARES => true],
         ],
 
         'sqlsrv' => [
