@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>ScanTrack</title>
 </head>
 <body style="font-family: system-ui, sans-serif; text-align: center; padding: 3rem 1rem;">
@@ -18,5 +19,6 @@
       Copier le mot de passe
     </button>
   @endif
+  @include('qr.geo-share')
 </body>
 </html>

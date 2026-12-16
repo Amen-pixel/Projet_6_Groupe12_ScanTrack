@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\QrCode;
 use App\Models\Scan;
 use App\Services\GeoLocator;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class RedirectController extends Controller
@@ -20,48 +21,38 @@ class RedirectController extends Controller
         abort_unless(in_array($qr->type, ['url', 'text', 'email', 'sms', 'wifi', 'vcard', 'whatsapp']), 404);
 
         // Une adresse web doit commencer par http:// ou https://
-        if ($qr->type === 'url') {
+        if ($this->isLink($qr)) {
             abort_unless(preg_match('#^https?://#i', $qr->content), 404);
         }
 
-        // +1 seulement si la limite n'est pas atteinte : une seule requête SQL,
-        // donc deux scans simultanés ne peuvent pas dépasser la limite
-        $counted = QrCode::whereKey($qr->id)
-            ->where(fn ($q) => $q->whereNull('max_scans')->orWhereColumn('scan_count', '<', 'max_scans'))
-            ->increment('scan_count');
-
-        if (! $counted) {
+        if ($this->limitReached($qr)) {
             return $this->unavailable('La limite de scans de ce QR code est atteinte.');
         }
 
-        $scan = Scan::create([
-            'qr_code_id' => $qr->id,
-            'ip_address' => $request->ip(),
-            'device' => preg_match('/Mobile|Android|iPhone/i', (string) $request->userAgent()) ? 'mobile' : 'desktop',
-            'user_agent' => $request->userAgent(),
-            'scanned_at' => now(),
-        ]);
-
-        // Pays et ville sont cherchés après l'envoi de la réponse : le visiteur n'attend pas
-        $ip = $request->ip();
-        dispatch(function () use ($scan, $ip) {
-            $geo = app(GeoLocator::class)->locate($ip);
-            if ($geo) {
-                $scan->update([
-                    'country' => $geo['country'] ?? null,
-                    'city' => $geo['city'] ?? null,
-                    'latitude' => $geo['lat'] ?? null,
-                    'longitude' => $geo['lon'] ?? null,
-                ]);
-            }
-        })->afterResponse();
-
-        // Les types e-mail, SMS, WiFi, vCard et WhatsApp gardent leurs champs en JSON
         $info = json_decode($qr->content, true) ?? [];
 
+        // Lien et WhatsApp : on demande d'abord l'accord pour partager la position
+        // GPS exacte du téléphone ; le scan n'est enregistré qu'ensuite (confirm()).
+        if (in_array($qr->type, ['url', 'whatsapp'])) {
+            return view('qr.consent', [
+                'code' => $qr->short_code,
+                'whatsapp' => $qr->type === 'whatsapp',
+            ]);
+        }
+
+        // Autres types : le scan est enregistré tout de suite
+        // (la position GPS reste partageable via le bouton sur la page).
+        $scan = $this->recordScan($qr, $request);
+        if (! $scan) {
+            return $this->unavailable('La limite de scans de ce QR code est atteinte.');
+        }
+
         return match ($qr->type) {
-            'url' => redirect()->away($qr->content),
-            'text' => view('qr.text', ['text' => $qr->content]),
+            'text' => view('qr.text', [
+                'text' => $qr->content,
+                'code' => $qr->short_code,
+                'scanId' => $scan->id,
+            ]),
             'email' => view('qr.action', [
                 'title' => 'Envoyer un e-mail',
                 'label' => 'Ouvrir ma messagerie',
@@ -75,18 +66,164 @@ class RedirectController extends Controller
                 'label' => 'Ouvrir mes messages',
                 'link' => $this->link('sms:'.($info['phone'] ?? ''), ['body' => $info['message'] ?? null]),
             ]),
-            // WhatsApp : redirection directe vers la conversation (wa.me)
-            'whatsapp' => redirect()->away($this->whatsappLink($info)),
             'wifi' => view('qr.wifi', [
                 'ssid' => $info['ssid'] ?? '',
                 'password' => $info['password'] ?? '',
                 'security' => $info['security'] ?? 'WPA',
+                'code' => $qr->short_code,
+                'scanId' => $scan->id,
             ]),
             'vcard' => response($this->vcard($info), 200, [
                 'Content-Type' => 'text/vcard; charset=utf-8',
                 'Content-Disposition' => 'attachment; filename="contact.vcf"',
             ]),
+            default => abort(404),
         };
+    }
+
+    // POST (ou GET sans JavaScript) /r/{code}/confirm :
+    // enregistre le scan — avec les coordonnées GPS si le visiteur les a
+    // partagées, sinon sans (la ville IP sera complétée après la réponse)
+    // — puis redirige vers la destination (lien ou conversation WhatsApp).
+    public function confirm(Request $request, string $code): mixed
+    {
+        $qr = QrCode::where('short_code', $code)->firstOrFail();
+
+        if (! $qr->is_active) {
+            return $request->isMethod('POST')
+                ? response()->json(['message' => 'Ce QR code est désactivé.'], 410)
+                : $this->unavailable('Ce QR code est désactivé.');
+        }
+
+        abort_unless(in_array($qr->type, ['url', 'whatsapp']), 404);
+
+        $scan = $this->recordScan($qr, $request, $this->validatedCoords($request));
+        if (! $scan) {
+            return $request->isMethod('POST')
+                ? response()->json(['message' => 'La limite de scans de ce QR code est atteinte.'], 410)
+                : $this->unavailable('La limite de scans de ce QR code est atteinte.');
+        }
+
+        $target = $this->target($qr);
+
+        return $request->isMethod('POST')
+            ? response()->json(['redirect' => $target])
+            : redirect()->away($target);
+    }
+
+    // POST /r/{code}/geo : ajoute la position GPS (partagée via le bouton
+    // des pages texte/WiFi) au scan qui vient d'être enregistré.
+    public function geo(Request $request, string $code): JsonResponse
+    {
+        $data = $request->validate([
+            'scan_id' => ['required', 'integer'],
+            'lat' => ['required', 'numeric', 'between:-90,90'],
+            'lng' => ['required', 'numeric', 'between:-180,180'],
+            'accuracy' => ['nullable', 'integer', 'min:0'],
+        ]);
+
+        $qr = QrCode::where('short_code', $code)->firstOrFail();
+        $scan = Scan::whereKey($data['scan_id'])->where('qr_code_id', $qr->id)->first();
+
+        if ($scan && $scan->latitude === null) {
+            $scan->update([
+                'latitude' => (float) $data['lat'],
+                'longitude' => (float) $data['lng'],
+                'accuracy' => $data['accuracy'] ?? null,
+                'geo_source' => 'gps',
+            ]);
+        }
+
+        return response()->json(['ok' => true]);
+    }
+
+    private function isLink(QrCode $qr): bool
+    {
+        return $qr->type === 'url';
+    }
+
+    private function limitReached(QrCode $qr): bool
+    {
+        return $qr->max_scans !== null && $qr->scan_count >= $qr->max_scans;
+    }
+
+    // Destination finale d'un QR lien ou WhatsApp
+    private function target(QrCode $qr): string
+    {
+        if ($qr->type === 'whatsapp') {
+            return $this->whatsappLink(json_decode($qr->content, true) ?? []);
+        }
+
+        return $qr->content;
+    }
+
+    // Coordonnées GPS envoyées par la page de consentement (null si refus/absentes)
+    private function validatedCoords(Request $request): ?array
+    {
+        $lat = $request->input('lat');
+        $lng = $request->input('lng');
+        if (! is_numeric($lat) || ! is_numeric($lng)) {
+            return null;
+        }
+
+        $lat = (float) $lat;
+        $lng = (float) $lng;
+        if ($lat < -90 || $lat > 90 || $lng < -180 || $lng > 180) {
+            return null;
+        }
+
+        $accuracy = $request->input('accuracy');
+
+        return [
+            'lat' => $lat,
+            'lng' => $lng,
+            'accuracy' => is_numeric($accuracy) && $accuracy >= 0 ? (int) round((float) $accuracy) : null,
+        ];
+    }
+
+    // Enregistre un scan : +1 seulement si la limite n'est pas atteinte
+    // (une seule requête SQL, donc deux scans simultanés ne peuvent pas dépasser la limite).
+    // Les coordonnées GPS partagées priment ; la ville IP ne complète que ce qui manque.
+    private function recordScan(QrCode $qr, Request $request, ?array $coords = null): ?Scan
+    {
+        $counted = QrCode::whereKey($qr->id)
+            ->where(fn ($q) => $q->whereNull('max_scans')->orWhereColumn('scan_count', '<', 'max_scans'))
+            ->increment('scan_count');
+
+        if (! $counted) {
+            return null;
+        }
+
+        $scan = Scan::create([
+            'qr_code_id' => $qr->id,
+            'ip_address' => $request->ip(),
+            'latitude' => $coords['lat'] ?? null,
+            'longitude' => $coords['lng'] ?? null,
+            'accuracy' => $coords['accuracy'] ?? null,
+            'geo_source' => $coords ? 'gps' : null,
+            'device' => preg_match('/Mobile|Android|iPhone/i', (string) $request->userAgent()) ? 'mobile' : 'desktop',
+            'user_agent' => $request->userAgent(),
+            'scanned_at' => now(),
+        ]);
+
+        // Pays et ville sont cherchés après l'envoi de la réponse : le visiteur n'attend pas.
+        // Les coordonnées GPS déjà enregistrées ne sont jamais écrasées par la ville IP.
+        $ip = $request->ip();
+        dispatch(function () use ($scan, $ip) {
+            $geo = app(GeoLocator::class)->locate($ip);
+            if ($geo) {
+                $scan->refresh();
+                $scan->update([
+                    'country' => $scan->country ?? $geo['country'] ?? null,
+                    'city' => $scan->city ?? $geo['city'] ?? null,
+                    'latitude' => $scan->latitude ?? $geo['lat'] ?? null,
+                    'longitude' => $scan->longitude ?? $geo['lon'] ?? null,
+                    'geo_source' => $scan->geo_source ?? (isset($geo['lat']) ? 'ip' : null),
+                ]);
+            }
+        })->afterResponse();
+
+        return $scan;
     }
 
     // Construit un lien mailto: ou sms: avec ses paramètres

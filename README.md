@@ -129,7 +129,7 @@ L'interface adopte un design system moderne (bleu azur `#2563EB` + orange corail
 - Barre de recherche accessible depuis toutes les pages (touche `/`).
 
 **Suivi**
-- Historique de chaque scan : date, adresse IP, pays, ville et appareil, avec filtres par QR code, période et zone.
+- Historique de chaque scan : date, adresse IP, pays, ville et appareil, avec filtres par QR code, période et zone. **Position GPS précise du téléphone** lorsque le visiteur accepte de la partager au scan (bouton « Partager ma position »), sinon ville approximative déduite de l'adresse IP.
 - Statistiques : scans par jour, par pays et classement des QR codes les plus scannés.
 - Tableau de bord : indicateurs, courbe sur 7, 30 ou 90 jours, carte des scans (marqueurs orange corail) et QR codes récents.
 
@@ -155,7 +155,7 @@ flowchart LR
     F --> L["WhatsApp : redirection wa.me directe"]
 ```
 
-L'incrément du compteur est conditionnel (`scan_count < max_scans`) pour que deux scans simultanés ne dépassent jamais la limite. La géolocalisation (ip-api.com) est cherchée **après** l'envoi de la réponse : le visiteur n'attend jamais. Les QR codes WiFi font exception : ils encodent directement les paramètres du réseau (format `WIFI:`), le téléphone propose la connexion dès le scan et celui-ci ne transite pas par la plateforme — il n'est donc ni compté, ni limité.
+L'incrément du compteur est conditionnel (`scan_count < max_scans`) pour que deux scans simultanés ne dépassent jamais la limite. La géolocalisation (ip-api.com) est cherchée **après** l'envoi de la réponse : le visiteur n'attend jamais. Les QR codes WiFi font exception : ils encodent directement les paramètres du réseau (format `WIFI:`), le téléphone propose la connexion dès le scan et celui-ci ne transite pas par la plateforme — il n'est donc ni compté, ni limité. Pour les liens et WhatsApp, une page de consentement propose d'abord de partager la position GPS exacte du téléphone (API de géolocalisation du navigateur, HTTPS requis) : le scan est alors enregistré avec les coordonnées précises et la précision en mètres ; sans accord, seule la ville IP est notée. Sur les pages texte et WiFi (anciens QR), un bouton optionnel permet d'ajouter la position GPS au scan déjà enregistré.
 
 | Type | Ce que voit le visiteur au scan |
 |---|---|
@@ -412,6 +412,7 @@ Les tests automatiques couvrent aujourd'hui le squelette Laravel (tests d'exempl
 - **Géolocalisation** : approximative, déduite de l'adresse IP via ip-api.com (quota du service gratuit) ; une base GeoLite2 hors ligne serait plus robuste et autonome.
 - **QR codes dynamiques** : le visiteur doit avoir accès à Internet, puisque le scan passe par la plateforme (exception faite du WiFi, autonome une fois le QR affiché).
 - **QR code WiFi** : connexion directe au scan (les paramètres du réseau sont dans le QR), mais ces scans ne sont pas comptés et la limite de scans ne s'applique pas, puisque le téléphone se connecte sans passer par la plateforme.
+- **Position GPS** : fournie uniquement avec l'accord explicite du visiteur (fenêtre de permission du navigateur, HTTPS requis) — jamais en arrière-plan. Les QR codes WiFi directs et les fichiers vCard ne transmettent pas de position.
 - **Modification d'un QR code** : les champs des types e-mail, SMS, WhatsApp, WiFi et carte de contact ne sont pas modifiables après création (le nom, le design, la limite et l'état le sont).
 - **Hébergement gratuit** : veille automatique des services Render et expiration de la base Neon gratuite après 30 jours (voir ci-dessus) — pour une exploitation durable, passer les services en plans payants avec sauvegardes.
 

@@ -11,12 +11,12 @@ class Scan extends Model
 
     protected $fillable = [
         'qr_code_id', 'ip_address', 'country', 'city', 'latitude',
-        'longitude', 'device', 'user_agent', 'scanned_at',
+        'longitude', 'accuracy', 'geo_source', 'device', 'user_agent', 'scanned_at',
     ];
 
     protected function casts(): array
     {
-        return ['scanned_at' => 'datetime', 'latitude' => 'float', 'longitude' => 'float'];
+        return ['scanned_at' => 'datetime', 'latitude' => 'float', 'longitude' => 'float', 'accuracy' => 'integer'];
     }
 
     public function qrCode(): BelongsTo
