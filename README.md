@@ -116,10 +116,12 @@ L'interface adopte un design system moderne (bleu azur `#2563EB` + orange corail
 - Chaque utilisateur ne voit et ne modifie que ses propres QR codes.
 
 **Création de QR codes**
-- Six types : lien, texte, e-mail, SMS, WiFi et carte de contact (vCard).
+- Sept types : lien, texte, e-mail, SMS, WhatsApp, WiFi et carte de contact (vCard).
+- **WhatsApp** : le scan ouvre directement la conversation avec le numéro (lien `wa.me`), sans avoir à l'enregistrer dans les contacts ; message pré-rempli facultatif.
+- **WiFi** : le QR contient directement les paramètres du réseau (nom + mot de passe) — au scan, le téléphone propose la connexion en un appui, sans rien taper.
 - Personnalisation complète avec aperçu en direct : cadre avec texte, forme des points, marqueurs, couleurs, dégradé et **logo au centre** (zone de dépôt par glisser-déposer ou clic, avec aperçu et retrait).
 - Téléchargement en PNG et en SVG, cadre et logo compris.
-- Limite de scans facultative (vide = illimité), compteur anti-dépassement garanti par une seule requête SQL conditionnelle.
+- Limite de scans facultative (vide = illimité), compteur anti-dépassement garanti par une seule requête SQL conditionnelle (sans objet pour le WiFi, dont les scans ne transitent pas par la plateforme).
 
 **Gestion**
 - Liste de ses QR codes, modification de la limite, activation et désactivation.
@@ -147,12 +149,13 @@ flowchart LR
     E --> G["Pays et ville ajoutés après la réponse"]
     E --> F{Type du QR code}
     F --> H["Lien : redirection"]
-    F --> I["Texte, WiFi : page d'affichage"]
+    F --> I["Texte : page d'affichage"]
     F --> J["E-mail, SMS : bouton d'ouverture"]
     F --> K["Carte de contact : fichier .vcf"]
+    F --> L["WhatsApp : redirection wa.me directe"]
 ```
 
-L'incrément du compteur est conditionnel (`scan_count < max_scans`) pour que deux scans simultanés ne dépassent jamais la limite. La géolocalisation (ip-api.com) est cherchée **après** l'envoi de la réponse : le visiteur n'attend jamais.
+L'incrément du compteur est conditionnel (`scan_count < max_scans`) pour que deux scans simultanés ne dépassent jamais la limite. La géolocalisation (ip-api.com) est cherchée **après** l'envoi de la réponse : le visiteur n'attend jamais. Les QR codes WiFi font exception : ils encodent directement les paramètres du réseau (format `WIFI:`), le téléphone propose la connexion dès le scan et celui-ci ne transite pas par la plateforme — il n'est donc ni compté, ni limité.
 
 | Type | Ce que voit le visiteur au scan |
 |---|---|
@@ -160,7 +163,8 @@ L'incrément du compteur est conditionnel (`scan_count < max_scans`) pour que de
 | Texte | Page qui affiche le texte |
 | E-mail | Page avec un bouton qui ouvre la messagerie (message pré-rempli) |
 | SMS | Page avec un bouton qui ouvre les messages (texte pré-rempli) |
-| WiFi | Page avec le réseau et le mot de passe à copier |
+| WhatsApp | Redirection directe vers la conversation WhatsApp avec le numéro (message pré-rempli facultatif) — aucun besoin d'enregistrer le contact |
+| WiFi | Le téléphone propose la connexion au réseau en un appui : nom et mot de passe sont inclus dans le QR, rien à taper (scan non compté) |
 | Carte de contact | Fichier `.vcf` à ajouter aux contacts |
 
 ## Pages de l'application
@@ -406,9 +410,9 @@ Les tests automatiques couvrent aujourd'hui le squelette Laravel (tests d'exempl
 - **Exports CSV et PDF** de l'historique : non réalisés.
 - **Tests automatiques métier** : à étoffer (aujourd'hui : squelette + vérifications manuelles et CI de build).
 - **Géolocalisation** : approximative, déduite de l'adresse IP via ip-api.com (quota du service gratuit) ; une base GeoLite2 hors ligne serait plus robuste et autonome.
-- **QR codes dynamiques** : le visiteur doit avoir accès à Internet, puisque le scan passe par la plateforme.
-- **QR code WiFi** : il affiche le réseau et le mot de passe, mais ne connecte pas le téléphone automatiquement.
-- **Modification d'un QR code** : les champs des types e-mail, SMS, WiFi et carte de contact ne sont pas modifiables après création (le nom, le design, la limite et l'état le sont).
+- **QR codes dynamiques** : le visiteur doit avoir accès à Internet, puisque le scan passe par la plateforme (exception faite du WiFi, autonome une fois le QR affiché).
+- **QR code WiFi** : connexion directe au scan (les paramètres du réseau sont dans le QR), mais ces scans ne sont pas comptés et la limite de scans ne s'applique pas, puisque le téléphone se connecte sans passer par la plateforme.
+- **Modification d'un QR code** : les champs des types e-mail, SMS, WhatsApp, WiFi et carte de contact ne sont pas modifiables après création (le nom, le design, la limite et l'état le sont).
 - **Hébergement gratuit** : veille automatique des services Render et expiration de la base Neon gratuite après 30 jours (voir ci-dessus) — pour une exploitation durable, passer les services en plans payants avec sauvegardes.
 
 ## Organisation de l'équipe
