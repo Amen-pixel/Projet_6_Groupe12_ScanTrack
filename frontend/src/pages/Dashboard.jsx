@@ -52,6 +52,7 @@ function build({ qrs, stats, month, mapPoints }, period) {
       lng: p.lng,
       accuracy: p.accuracy,
       geo_source: p.geo_source,
+      place_name: p.place_name,
       country: p.country,
       city: p.city,
       device: p.device,

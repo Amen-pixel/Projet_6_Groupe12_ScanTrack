@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\QrCode;
 use App\Models\Scan;
 use App\Services\GeoLocator;
+use App\Services\ReverseGeocoder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -132,6 +133,7 @@ class RedirectController extends Controller
                 'accuracy' => $data['accuracy'] ?? null,
                 'geo_source' => 'gps',
             ]);
+            dispatch(fn () => $this->fillPlaceName($scan))->afterResponse();
         }
 
         return response()->json(['ok' => true]);
@@ -221,9 +223,32 @@ class RedirectController extends Controller
                     'geo_source' => $scan->geo_source ?? (isset($geo['lat']) ? 'ip' : null),
                 ]);
             }
+            // Nom du lieu réel (géocodage inverse) pour les positions GPS partagées
+            $this->fillPlaceName($scan);
         })->afterResponse();
 
         return $scan;
+    }
+
+    // Remplit le nom du lieu (géocodage inverse OpenStreetMap, gratuit)
+    // pour un scan dont la position GPS a été partagée avec accord.
+    private function fillPlaceName(Scan $scan): void
+    {
+        $scan->refresh();
+        if ($scan->geo_source !== 'gps' || $scan->latitude === null || $scan->place_name) {
+            return;
+        }
+
+        $res = app(ReverseGeocoder::class)->lookup((float) $scan->latitude, (float) $scan->longitude);
+        if (! $res) {
+            return;
+        }
+
+        $scan->update([
+            'place_name' => $res['name'],
+            'city' => $scan->city ?? $res['city'],
+            'country' => $scan->country ?? $res['country'],
+        ]);
     }
 
     // Construit un lien mailto: ou sms: avec ses paramètres

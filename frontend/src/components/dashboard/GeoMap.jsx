@@ -63,6 +63,14 @@ export default function GeoMap({ countries = [], points = [] }) {
                     <br />
                     {fmtDate(p.scanned_at)}
                     <br />
+                    {p.place_name ? (
+                      <>
+                        {p.place_name}
+                        <br />
+                      </>
+                    ) : null}
+                    {p.lat.toFixed(5)}, {p.lng.toFixed(5)}
+                    <br />
                     {p.city || p.country || 'Position inconnue'}
                     <br />
                     {gps

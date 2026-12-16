@@ -11,7 +11,7 @@ class Scan extends Model
 
     protected $fillable = [
         'qr_code_id', 'ip_address', 'country', 'city', 'latitude',
-        'longitude', 'accuracy', 'geo_source', 'device', 'user_agent', 'scanned_at',
+        'longitude', 'accuracy', 'geo_source', 'place_name', 'device', 'user_agent', 'scanned_at',
     ];
 
     protected function casts(): array

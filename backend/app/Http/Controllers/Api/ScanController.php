@@ -46,6 +46,7 @@ class ScanController extends Controller
                 'longitude' => $s->longitude,
                 'accuracy' => $s->accuracy,
                 'geo_source' => $s->geo_source,
+                'place_name' => $s->place_name,
             ]),
             'meta' => [
                 'current_page' => $page->currentPage(),
@@ -123,6 +124,7 @@ class ScanController extends Controller
             'lng' => (float) $s->longitude,
             'accuracy' => $s->accuracy,
             'geo_source' => $s->geo_source,
+            'place_name' => $s->place_name,
             'country' => $s->country,
             'city' => $s->city,
             'device' => $s->device,

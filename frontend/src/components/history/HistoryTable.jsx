@@ -37,7 +37,20 @@ export default function HistoryTable({ scans, page, lastPage, total, onPage }) {
                 <td>
                   {s.latitude != null && s.longitude != null ? (
                     <>
-                      {Number(s.latitude).toFixed(5)}, {Number(s.longitude).toFixed(5)}
+                      {s.place_name && (
+                        <>
+                          <strong>{s.place_name}</strong>
+                          <br />
+                        </>
+                      )}
+                      <a
+                        href={`https://www.openstreetmap.org/?mlat=${s.latitude}&mlon=${s.longitude}#map=18/${s.latitude}/${s.longitude}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        title="Voir le lieu exact sur la carte"
+                      >
+                        {Number(s.latitude).toFixed(5)}, {Number(s.longitude).toFixed(5)}
+                      </a>
                       <br />
                       {s.geo_source === "gps" ? (
                         <span className="badge badge-orange">
