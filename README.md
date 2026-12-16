@@ -2,10 +2,10 @@
 
 <img src="docs/logo-full.png" alt="Logo ScanTrack" width="500">
 
-**Générez. Partagez. Suivez chaque scan.**
+**Générez. Partagez. Suivez vos scans.**
 
 Plateforme web de génération, de personnalisation et de suivi de codes QR dynamiques :
-limite de scans, destination modifiable, historique et statistiques en temps réel.
+limite de scans, destination modifiable (liens et textes), historique et statistiques en temps réel — avec la position GPS exacte des scans quand le visiteur la partage.
 
 <br>
 
@@ -41,7 +41,7 @@ limite de scans, destination modifiable, historique et statistiques en temps ré
 
 ScanTrack est le **Projet 6** de la liste des projets web IFRI 2026, réalisé par le **Groupe 12** (10 étudiants en Génie Logiciel, IFRI, Université d'Abomey-Calavi). Remise : **lundi 14 décembre 2026**.
 
-Contrairement à un générateur de QR classique, ScanTrack produit des codes **dynamiques** : le QR code ne contient pas l'adresse finale, mais un lien court vers la plateforme (`/r/{code}`). C'est ce qui permet de **compter les scans, de les limiter et de les analyser**, et de modifier la destination ou la limite sans jamais réimprimer le QR code.
+Contrairement à un générateur de QR classique, ScanTrack produit des codes **dynamiques** : le QR code ne contient pas l'adresse finale, mais un lien court vers la plateforme (`/r/{code}`). C'est ce qui permet de **compter les scans, de les limiter et de les analyser**, et de modifier la destination ou la limite sans jamais réimprimer le QR code. Deux exceptions assumées : les QR codes **WiFi** encodent directement les paramètres du réseau (connexion en un appui au scan, sans passer par la plateforme — donc non comptés), et la position GPS exacte n'est enregistrée qu'avec l'accord explicite du visiteur au scan (page de consentement pour les liens et WhatsApp, bouton optionnel sur les pages texte et WiFi historiques) ; sans accord, seule la ville déduite de l'adresse IP est notée.
 
 L'interface adopte un design system moderne (bleu azur `#2563EB` + orange corail `#F97316` sur fond glacé, règle 60-30-10) avec **modes clair et sombre** basculables, et une page d'accueil animée (carte QR qui pivote au clic, révélations au scroll).
 
@@ -104,7 +104,7 @@ L'interface adopte un design system moderne (bleu azur `#2563EB` + orange corail
 | **Visiteur** | Découvre l'application, crée un compte ou se connecte. |
 | **Utilisateur** (connecté) | Crée, personnalise, modifie et télécharge ses QR codes, puis suit leurs scans (tableau de bord, historique, statistiques) et gère son profil. |
 | **Personne qui scanne** | Scanne un QR code avec son téléphone : le système vérifie l'état et la limite, enregistre le scan, puis la redirige ou affiche une page d'erreur. |
-| **Service de géolocalisation** | Acteur externe (ip-api.com) : fournit le pays et la ville déduits de l'adresse IP du scan. |
+| **Services de localisation** | Le navigateur du visiteur (position GPS partagée avec son accord explicite) et ip-api.com (pays/ville par adresse IP) ; OpenStreetMap Nominatim, avec secours BigDataCloud, résolvent le nom du lieu depuis les coordonnées GPS. |
 
 ## Fonctionnalités
 
@@ -212,6 +212,8 @@ Toutes les routes sont préfixées par `/api`, sauf la redirection. Les routes p
 | Graphiques et carte | Recharts (courbes orange corail), Leaflet, OpenStreetMap |
 | QR codes | qr-code-styling (rendu et personnalisation en SVG) |
 | Géolocalisation par IP | Service ip-api.com (version gratuite) |
+| Position GPS du visiteur | API de géolocalisation du navigateur (consentement explicite, HTTPS requis) |
+| Géocodage inverse (nom du lieu) | OpenStreetMap Nominatim, secours BigDataCloud (gratuits, sans clé) |
 | Conteneurisation | Docker / Docker Compose (backend PHP-FPM-like `artisan serve`, frontend `vite preview` avec proxy) |
 | Hébergement | Render (2 services Docker via Blueprint) + Neon |
 
@@ -226,7 +228,7 @@ ScanTrack/
 │   ├── entrypoint.sh           # .env depuis l'environnement, clé applicative, migrations
 │   ├── app/Http/Controllers/   auth, profil, QR codes, scans, redirection
 │   ├── app/Models/             QrCode, Scan, User
-│   ├── app/Services/           géolocalisation (ip-api)
+│   ├── app/Services/           géolocalisation IP (ip-api) + géocodage inverse (Nominatim/BigDataCloud)
 │   ├── database/               migrations, jeu de faux scans
 │   └── routes/                 api.php (API), web.php (redirection /r/{code})
 ├── docs/                       logo, captures d'écran, diagrammes UML, thème/
@@ -409,7 +411,7 @@ Les tests automatiques couvrent aujourd'hui le squelette Laravel (tests d'exempl
 - **Authentification à deux facteurs** : prévues dans l'interface (« Bientôt disponible »), pas encore fonctionnelles.
 - **Exports CSV et PDF** de l'historique : non réalisés.
 - **Tests automatiques métier** : à étoffer (aujourd'hui : squelette + vérifications manuelles et CI de build).
-- **Géolocalisation** : approximative, déduite de l'adresse IP via ip-api.com (quota du service gratuit) ; une base GeoLite2 hors ligne serait plus robuste et autonome.
+- **Géolocalisation** : par défaut approximative (ville déduite de l'adresse IP via ip-api.com, quota du service gratuit) ; la position GPS exacte n'est disponible qu'avec l'accord explicite du visiteur (HTTPS requis), et le nom du lieu dépend de la couverture cartographique d'OpenStreetMap à cet endroit.
 - **QR codes dynamiques** : le visiteur doit avoir accès à Internet, puisque le scan passe par la plateforme (exception faite du WiFi, autonome une fois le QR affiché).
 - **QR code WiFi** : connexion directe au scan (les paramètres du réseau sont dans le QR), mais ces scans ne sont pas comptés et la limite de scans ne s'applique pas, puisque le téléphone se connecte sans passer par la plateforme.
 - **Position GPS** : fournie uniquement avec l'accord explicite du visiteur (fenêtre de permission du navigateur, HTTPS requis) — jamais en arrière-plan. Les QR codes WiFi directs et les fichiers vCard ne transmettent pas de position.

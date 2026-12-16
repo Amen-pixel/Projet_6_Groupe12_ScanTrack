@@ -21,32 +21,32 @@ const SHOWCASE = [
 ];
 
 const FEATURES = [
-  { icon: "refresh", color: ["#38BDF8", "#0EA5E9"], title: "QR codes dynamiques", text: "Changez la destination d’un QR code déjà imprimé, sans rien réimprimer. Le même code, toujours à jour." },
+  { icon: "refresh", color: ["#38BDF8", "#0EA5E9"], title: "QR codes dynamiques", text: "Changez la destination d’un lien ou d’un texte déjà imprimé, sans rien réimprimer. Le même code, toujours à jour." },
   { icon: "shield", color: ["#2563EB", "#38BDF8"], title: "Limite de scans", text: "Fixez un nombre maximum de scans, modifiable à tout moment, ou laissez-le illimité. Activez ou désactivez un QR code en un clic." },
   { icon: "chart", color: ["#06B6D4", "#0E7490"], title: "Statistiques en temps réel", text: "Scans par jour, QR codes les plus scannés, chiffres du mois : tout se lit d’un coup d’œil sur votre tableau de bord." },
-  { icon: "pin", color: ["#10B981", "#047857"], title: "D’où viennent vos scans", text: "Pays et ville de chaque scan, avec une carte et des filtres. La localisation est approximative, déduite de l’adresse IP." },
-  { icon: "clock", color: ["#F59E0B", "#B45309"], title: "Historique détaillé", text: "Date, heure, adresse IP, pays, ville et appareil de chaque scan, filtrables par période et par zone." },
+  { icon: "pin", color: ["#10B981", "#047857"], title: "D’où viennent vos scans", text: "Chaque scan est un point sur la carte du tableau de bord : position GPS exacte quand le visiteur la partage, sinon pays et ville approximatifs par adresse IP — avec le nom du lieu résolu." },
+  { icon: "clock", color: ["#F59E0B", "#B45309"], title: "Historique détaillé", text: "Date, heure, adresse IP, pays, ville, position GPS (si partagée) et appareil de chaque scan, filtrables par période et par zone." },
   { icon: "grid", color: ["#38BDF8", "#F97316"], title: "Sept types de QR codes", text: "Lien, texte, e-mail, SMS, WhatsApp, WiFi et carte de contact : un seul outil pour tous vos usages." },
 ];
 
 const STEPS = [
   { title: "Créez et personnalisez", text: "Choisissez le type, saisissez votre contenu, puis habillez votre QR code : cadre, formes, couleurs, logo." },
   { title: "Partagez et imprimez", text: "Téléchargez-le en PNG ou en SVG et placez-le sur vos supports, vitrines ou documents." },
-  { title: "Suivez et ajustez", text: "Consultez les scans, changez la destination ou la limite quand vous le souhaitez." },
+  { title: "Suivez et ajustez", text: "Consultez les scans et la carte de leurs positions, ajustez la limite et le design à tout moment — et changez la destination de vos liens sans réimprimer." },
 ];
 
 const USES = [
   { color: "#38BDF8", title: "Restaurants et cafés", text: "Un QR code sur chaque table pour le menu. Changez la carte du jour sans réimprimer." },
   { color: "#F97316", title: "Commerces", text: "Promotions à durée limitée : fixez un nombre de scans et désactivez l’offre quand elle se termine." },
-  { color: "#10B981", title: "Événements", text: "Programme, informations, WiFi des invités. Suivez l’affluence scan après scan." },
+  { color: "#10B981", title: "Événements", text: "Programme et informations sur vos supports, et le WiFi des invités : un scan et ils sont connectés, sans mot de passe à taper." },
   { color: "#F59E0B", title: "Professionnels", text: "Une carte de contact que vos clients ajoutent à leur téléphone en un seul scan." },
 ];
 
 const FAQ = [
-  ["Puis-je changer l’adresse d’un QR code après l’avoir imprimé ?", "Oui. Le QR code contient un lien court ScanTrack : vous modifiez la destination depuis votre compte, et le code imprimé envoie vers la nouvelle adresse."],
-  ["Un QR code fonctionne-t-il sans connexion Internet ?", "Non. Pour compter et limiter les scans, le scan passe par la plateforme : le téléphone du visiteur doit avoir accès à Internet."],
-  ["Que voit le visiteur quand la limite est atteinte ?", "Une page lui indique que le QR code est désactivé ou que sa limite de scans est atteinte."],
-  ["La localisation des scans est-elle précise ?", "Elle est approximative : elle est déduite de l’adresse IP, qui peut correspondre à l’opérateur plutôt qu’à la position exacte du visiteur."],
+  ["Puis-je changer l’adresse d’un QR code après l’avoir imprimé ?", "Oui, pour les liens et les textes : le QR code contient un lien court ScanTrack, vous modifiez la destination depuis votre compte et le code imprimé envoie vers la nouvelle adresse. Pour les autres types (e-mail, SMS, WhatsApp, WiFi, carte de contact), recréez un QR code avec les bonnes informations."],
+  ["Un QR code fonctionne-t-il sans connexion Internet ?", "Pas pour le WiFi : ses paramètres sont dans le QR code, le téléphone se connecte directement au réseau. Pour tous les autres types, oui : le scan passe par la plateforme (comptage, limite, position), le téléphone du visiteur doit donc avoir accès à Internet."],
+  ["Que voit le visiteur quand la limite est atteinte ?", "Une page lui indique que le QR code est désactivé ou que sa limite de scans est atteinte. (Les QR codes WiFi n'ont pas de limite : ils se connectent directement, sans passer par la plateforme.)"],
+  ["La localisation des scans est-elle précise ?", "Avec l’accord du visiteur, ScanTrack enregistre la position GPS exacte de son téléphone (souvent à quelques mètres près), résolue en nom de lieu (rue, quartier, ville) et affichée dans l’historique et sur la carte. Sans cet accord, seule la ville approximative déduite de l’adresse IP est notée. Rien n’est jamais localisé à l’insu du visiteur : tout repose sur son consentement explicite."],
   ["Comment télécharger mon QR code ?", "En PNG ou en SVG, avec son cadre et son logo, à la création ou depuis la page de détail. Le SVG reste net à toutes les tailles d’impression."],
 ];
 
@@ -106,15 +106,15 @@ export default function Landing() {
               Créez des QR codes qui <span className="lp-grad">travaillent pour vous</span>.
             </h1>
             <p className="lp-lead">
-              Personnalisez-les, changez leur destination sans réimprimer, limitez les scans et suivez chaque
-              scan en temps réel, depuis un seul tableau de bord.
+              Personnalisez-les, modifiez la destination de vos liens sans réimprimer, limitez les scans et suivez
+              chaque scan en temps réel — avec sa position exacte quand le visiteur accepte de la partager.
             </p>
             <div className="lp-cta-row">
               <Link to={start} className="lp-btn lp-btn-primary">{startLabel}</Link>
               <a href="#fonctionnalites" className="lp-btn lp-btn-ghost">Découvrir les fonctionnalités</a>
             </div>
             <ul className="lp-trust">
-              <li>6 types de QR codes</li>
+              <li>7 types de QR codes</li>
               <li>Statistiques en temps réel</li>
               <li>Export PNG et SVG</li>
             </ul>
