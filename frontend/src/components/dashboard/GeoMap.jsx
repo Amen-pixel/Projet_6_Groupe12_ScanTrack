@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from 'react-leaflet'
+import { useEffect, useState } from 'react'
+import { MapContainer, TileLayer, CircleMarker, Popup, LayersControl, useMap, useMapEvents } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 
 // Centre/zoome la carte sur l'ensemble des points de scan
@@ -14,6 +14,15 @@ function FitToPoints({ points }) {
   return null
 }
 
+// Prévient le parent quand le fond Satellite est sélectionné
+// (l'événement baselayerchange est émis par la carte, pas par le contrôle)
+function BaseLayerWatcher({ onChange }) {
+  useMapEvents({
+    baselayerchange: (e) => onChange(e.name === 'Satellite'),
+  })
+  return null
+}
+
 function fmtDate(iso) {
   return new Date(iso).toLocaleString('fr-FR', {
     day: '2-digit',
@@ -24,6 +33,8 @@ function fmtDate(iso) {
 }
 
 export default function GeoMap({ countries = [], points = [] }) {
+  const [satellite, setSatellite] = useState(false)
+
   return (
     <section className="card">
       <div className="card-head">
@@ -38,11 +49,31 @@ export default function GeoMap({ countries = [], points = [] }) {
             scrollWheelZoom={false}
             style={{ height: '100%', width: '100%' }}
           >
-            <TileLayer
-              attribution="&copy; OpenStreetMap"
-              url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
+            <BaseLayerWatcher onChange={setSatellite} />
+            <LayersControl position="topright">
+              <LayersControl.BaseLayer name="Plan" checked>
+                <TileLayer
+                  attribution="&copy; OpenStreetMap contributors"
+                  url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+              </LayersControl.BaseLayer>
+              <LayersControl.BaseLayer name="Satellite">
+                <TileLayer
+                  attribution="Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics"
+                  url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                />
+              </LayersControl.BaseLayer>
+            </LayersControl>
+
+            {/* Étiquettes de noms par-dessus l'imagerie satellite */}
+            {satellite && (
+              <TileLayer
+                attribution="&copy; OpenStreetMap contributors &copy; CARTO"
+                url="https://basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png"
+                subdomains="abcd"
+              />
+            )}
+
             <FitToPoints points={points} />
             {points.map((p, i) => {
               const gps = p.geo_source === 'gps'
