@@ -67,6 +67,14 @@ class ScanController extends Controller
             ->orderByDesc('count')
             ->take(5)
             ->get();
+        $byCity = (clone $base)
+            ->whereNotNull('city')
+            ->selectRaw('city, country, count(*) as count')
+            ->groupBy('city', 'country')
+            ->orderByDesc('count')
+            ->limit(10)
+            ->get();
+
         $names = $request->user()->qrCodes()->pluck('name', 'id');
 
         return response()->json([
@@ -82,6 +90,11 @@ class ScanController extends Controller
                 ->groupBy('country')
                 ->orderByDesc('count')
                 ->get(),
+            'by_city' => $byCity->map(fn ($r) => [
+                'city' => $r->city,
+                'country' => $r->country,
+                'count' => (int) $r->count,
+            ]),
             'top_qr' => $topQr->map(fn ($r) => [
                 'qr_id' => $r->qr_code_id,
                 'name' => $names[$r->qr_code_id] ?? "QR #{$r->qr_code_id}",

@@ -130,7 +130,7 @@ L'interface adopte un design system moderne (bleu azur `#2563EB` + orange corail
 
 **Suivi**
 - Historique de chaque scan : date, adresse IP, pays, ville et appareil, avec filtres par QR code, période et zone. **Position GPS précise du téléphone** lorsque le visiteur accepte de la partager au scan (bouton « Partager ma position »), sinon ville approximative déduite de l'adresse IP ; le nom du lieu (rue, quartier, ville) est résolu gratuitement par géocodage inverse OpenStreetMap et affiché dans l'historique et au clic sur les points de la carte.
-- Statistiques : scans par jour, par pays et classement des QR codes les plus scannés.
+- Statistiques : scans par jour, par pays, **par ville** et classement des QR codes les plus scannés.
 - Tableau de bord : indicateurs, courbe sur 7, 30 ou 90 jours, carte des scans (**un point par scan localisé** — orange pour le GPS précis, bleu pour la ville IP — avec le détail de chaque scan au clic sur le point ; fond au choix : plan OpenStreetMap ou **satellite** Esri avec étiquettes de noms) et QR codes récents.
 
 **Site public**

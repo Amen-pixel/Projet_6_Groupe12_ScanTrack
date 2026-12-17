@@ -3,6 +3,7 @@ import { fetchStats, fetchZones, fetchQrList } from "../components/history/histo
 import HistoryFilters from "../components/history/HistoryFilters";
 import ScansChart from "../components/history/ScansChart";
 import TopQr from "../components/history/TopQr";
+import CityList from "../components/history/CityList";
 import "../components/history/history.css";
 
 // Page « Statistiques » : graphiques + top des QR (route /statistiques)
@@ -11,7 +12,7 @@ export default function Stats() {
   const [filters, setFilters] = useState(emptyFilters);
   const [zones, setZones] = useState({ countries: [], cities: [] });
   const [qrs, setQrs] = useState([]);
-  const [stats, setStats] = useState({ total: 0, by_day: [], by_zone: [], top_qr: [] });
+  const [stats, setStats] = useState({ total: 0, by_day: [], by_zone: [], by_city: [], top_qr: [] });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -54,9 +55,15 @@ export default function Stats() {
             Total de scans : <strong>{stats.total ?? 0}</strong>
           </p>
           <ScansChart byDay={stats.by_day} byZone={stats.by_zone} />
-          <div className="hist-chart">
-            <h3>Top des QR les plus scannés</h3>
-            <TopQr items={stats.top_qr} />
+          <div className="hist-charts">
+            <div className="hist-chart">
+              <h3>Top des QR les plus scannés</h3>
+              <TopQr items={stats.top_qr} />
+            </div>
+            <div className="hist-chart">
+              <h3>Scans par ville</h3>
+              <CityList items={stats.by_city} />
+            </div>
           </div>
         </>
       )}
