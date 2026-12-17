@@ -55,23 +55,32 @@ export default function GeoMap({ countries = [], points = [] }) {
                 <TileLayer
                   attribution="&copy; OpenStreetMap contributors"
                   url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+                  zIndex={1}
                 />
               </LayersControl.BaseLayer>
               <LayersControl.BaseLayer name="Satellite">
                 <TileLayer
                   attribution="Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics"
                   url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                  zIndex={1}
                 />
               </LayersControl.BaseLayer>
             </LayersControl>
 
-            {/* Étiquettes de noms par-dessus l'imagerie satellite */}
+            {/* Routes + noms de rues, et lieux (villes/pays), par-dessus l'imagerie satellite */}
             {satellite && (
-              <TileLayer
-                attribution="&copy; OpenStreetMap contributors &copy; CARTO"
-                url="https://basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png"
-                subdomains="abcd"
-              />
+              <>
+                <TileLayer
+                  attribution="&copy; Esri contributors"
+                  url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}"
+                  zIndex={10}
+                />
+                <TileLayer
+                  attribution="&copy; Esri contributors"
+                  url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
+                  zIndex={11}
+                />
+              </>
             )}
 
             <FitToPoints points={points} />
