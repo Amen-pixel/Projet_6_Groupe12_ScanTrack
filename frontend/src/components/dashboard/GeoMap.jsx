@@ -46,6 +46,7 @@ export default function GeoMap({ countries = [], points = [] }) {
           <MapContainer
             center={[15, 0]}
             zoom={2}
+            maxZoom={18}
             scrollWheelZoom={false}
             style={{ height: '100%', width: '100%' }}
           >
@@ -63,6 +64,7 @@ export default function GeoMap({ countries = [], points = [] }) {
                   attribution="Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics"
                   url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
                   zIndex={1}
+                  maxNativeZoom={18}
                 />
               </LayersControl.BaseLayer>
             </LayersControl>
@@ -74,11 +76,13 @@ export default function GeoMap({ countries = [], points = [] }) {
                   attribution="&copy; Esri contributors"
                   url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}"
                   zIndex={10}
+                  maxNativeZoom={18}
                 />
                 <TileLayer
                   attribution="&copy; Esri contributors"
                   url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
                   zIndex={11}
+                  maxNativeZoom={18}
                 />
               </>
             )}
