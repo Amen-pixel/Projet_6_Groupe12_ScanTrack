@@ -1,4 +1,10 @@
 html { scroll-behavior: smooth; }
+
+/* Bouton d'installation PWA dans le héros */
+.install-wrap-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.install-btn-hero { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+.install-ios-hint-hero { color: rgba(255, 255, 255, 0.85); margin: 0; max-width: 540px; font-size: 13px; }
+.install-ios-hint-hero strong { color: #fff; }
 .lp { color: var(--ink); background: var(--bg-main); overflow-x: hidden; }
 .lp a { text-decoration: none; }
 .lp-wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }

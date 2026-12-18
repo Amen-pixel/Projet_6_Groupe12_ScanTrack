@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { ThemeProvider } from './theme'
+import PwaRegister from './components/PwaRegister'
+import ZoomLock from './components/ZoomLock'
 import './index.css'
 
 createRoot(document.getElementById('root')).render(
@@ -10,6 +12,8 @@ createRoot(document.getElementById('root')).render(
     <ThemeProvider>
       <BrowserRouter>
         <App />
+        <PwaRegister />
+        <ZoomLock />
       </BrowserRouter>
     </ThemeProvider>
   </StrictMode>

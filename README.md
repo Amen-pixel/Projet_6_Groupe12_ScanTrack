@@ -18,6 +18,8 @@ limite de scans, destination modifiable (liens et textes), historique et statist
 
 <br>
 
+**📱 Application installable (PWA)** : sur téléphone comme sur ordinateur (Chrome, Edge, Brave), ScanTrack s'installe comme une vraie application — icône sur l'écran d'accueil, lancement plein écran sans barre d'adresse, aucun téléchargement du Play Store. Le bouton « Installer ScanTrack » du héros de la page d'accueil déclenche l'installation quand le navigateur la propose ; sur iPhone/iPad, *Partager → « Sur l'écran d'accueil »*. Le service worker ne met jamais en cache l'API, les pages connectées ni les scans (`/r/…`) — seules les ressources statiques le sont.
+
 **▶️ Démo en ligne : [scantrack-web.onrender.com](https://scantrack-web.onrender.com)**
 (créez votre compte gratuitement, puis générez et scannez vos QR codes)
 

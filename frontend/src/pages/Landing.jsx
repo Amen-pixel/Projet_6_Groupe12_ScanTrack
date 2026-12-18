@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ThemeToggle } from "../theme";
 import { FlipCard, Reveal, Tilt } from "../components/motion";
 import StyledQr from "../components/qrstyle/StyledQr";
+import InstallButton from "../components/InstallButton";
 import { DEFAULT_DESIGN } from "../components/qrstyle/styleUtils";
 import "./landing.css";
 
@@ -110,6 +111,7 @@ export default function Landing() {
               chaque scan en temps réel — avec sa position exacte quand le visiteur accepte de la partager.
             </p>
             <div className="lp-cta-row">
+              <InstallButton variant="hero" />
               <Link to={start} className="lp-btn lp-btn-primary">{startLabel}</Link>
               <a href="#fonctionnalites" className="lp-btn lp-btn-ghost">Découvrir les fonctionnalités</a>
             </div>
